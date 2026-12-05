@@ -67,8 +67,9 @@ const currentHeroImage = ref(getRandomHeroImage())
   --color-primary: #29aeea;
   --hero-background: var(--color-hero);
   --hero-background-deep: var(--color-hero-deep);
+  --hero-min-height: 460px;
   position: relative;
-  min-height: 460px;
+  min-height: var(--hero-min-height);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
   background:
@@ -85,7 +86,6 @@ const currentHeroImage = ref(getRandomHeroImage())
   animation: fade-slide-left var(--md2-duration-complex) var(--md2-easing-deceleration) both;
   object-fit: cover;
   object-position: center 26%;
-  /* opacity: 0.64; */
   filter: saturate(1.06);
 }
 
@@ -101,7 +101,7 @@ const currentHeroImage = ref(getRandomHeroImage())
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 460px;
+  min-height: var(--hero-min-height);
   padding-block: var(--section-padding-block) 56px;
 }
 
@@ -161,7 +161,7 @@ const currentHeroImage = ref(getRandomHeroImage())
 
 @media (max-width: 720px) {
   .hero {
-    min-height: clamp(560px, 86svh, 680px);
+    --hero-min-height: clamp(560px, 86svh, 680px);
   }
 
   .hero-image {
@@ -182,7 +182,7 @@ const currentHeroImage = ref(getRandomHeroImage())
 
   .hero-content {
     align-items: flex-end;
-    min-height: clamp(560px, 86svh, 680px);
+    min-height: var(--hero-min-height);
     padding-block: 112px 48px;
   }
 

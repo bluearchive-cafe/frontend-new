@@ -6,27 +6,19 @@ const newsSectionPath = new URL('../src/components/NewsSection.vue', import.meta
 const newsPagePath = new URL('../src/pages/NewsPage.vue', import.meta.url)
 
 describe('news read-more affordances', () => {
-  it('renders a right arrow after the home and news page labels without pill styling', () => {
-    const newsSection = readFileSync(newsSectionPath, 'utf8')
+  it('renders a right arrow after the news page label without pill styling', () => {
     const newsPage = readFileSync(newsPagePath, 'utf8')
 
-    expect(newsSection).toMatch(/<span class="read-more">\s*\{\{ articleCardCtaLabel \}\}\s*<v-icon icon="\$arrowRight" size="16" aria-hidden="true" \/>\s*<\/span>/)
     expect(newsPage).toMatch(/<span class="read-more">\s*\{\{ articleCardCtaLabel \}\}\s*<v-icon icon="\$arrowRight" size="16" aria-hidden="true" \/>\s*<\/span>/)
-    expect(newsSection).not.toMatch(/\.read-more \{[\s\S]*border-radius/)
     expect(newsPage).not.toMatch(/\.read-more \{[\s\S]*border-radius/)
   })
 
-  it('allows two-line home news titles and summaries to preserve key information', () => {
+  it('links the full home news row and shows the title and publication date', () => {
     const newsSection = readFileSync(newsSectionPath, 'utf8')
 
-    expect(newsSection).toMatch(/\.news-card h3 \{[^}]*-webkit-line-clamp: 2/)
-    expect(newsSection).toMatch(/\.news-card p \{[^}]*-webkit-line-clamp: 2/)
-  })
-
-  it('stretches card content so every footer aligns to the card bottom', () => {
-    const newsSection = readFileSync(newsSectionPath, 'utf8')
-
-    expect(newsSection).toMatch(/\.news-card \{[^}]*display: flex/)
-    expect(newsSection).toMatch(/\.news-card :deep\(\.v-card-text\) \{[^}]*flex: 1/)
+    expect(newsSection).toContain('<RouterLink class="news-row" :to="`/news/${item.slug}`">')
+    expect(newsSection).toMatch(/<RouterLink\b[^>]*>[\s\S]*\{\{ item\.title \}\}[\s\S]*<time\b[^>]*:datetime="item.publishedAtDateTime">\{\{ item\.publishedAt \}\}<\/time>\s*<\/RouterLink>/)
+    expect(newsSection).not.toContain('item.summary')
+    expect(newsSection).not.toContain('articleCardCtaLabel')
   })
 })

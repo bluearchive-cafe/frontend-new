@@ -1,254 +1,161 @@
 <template>
-  <section id="news" class="section news-section">
+  <section id="news" class="news-section" aria-labelledby="news-title">
     <v-container max-width="var(--container-page)">
       <div class="news-overview">
-        <h2 class="section-title">最新动态</h2>
+        <h2 id="news-title" class="section-title">最新动态</h2>
+
+        <ul v-if="latestNews.length" class="news-list" role="list">
+          <li v-for="item in latestNews" :key="item.slug">
+            <RouterLink class="news-row" :to="`/news/${item.slug}`">
+              <span class="article-badges">
+                <PinnedBadge v-if="item.pinned" />
+                <CategoryBadge v-else :category="item.category" />
+                <DraftBadge v-if="item.draft" />
+              </span>
+              <span class="news-title">{{ item.title }}</span>
+              <time class="news-date" :datetime="item.publishedAtDateTime">{{ item.publishedAt }}</time>
+            </RouterLink>
+          </li>
+        </ul>
+
+        <div v-else class="news-empty">
+          <h3>{{ newsEmptyState.title }}</h3>
+          <p>{{ newsEmptyState.description }}</p>
+        </div>
+
         <v-btn class="all-news-link" variant="text" color="primary" append-icon="$chevronRight" to="/news">
           全部新闻
         </v-btn>
-
-        <div v-if="latestNews.length" class="news-grid">
-          <v-card
-            v-for="item in latestNews"
-            :key="item.slug"
-            class="news-card"
-            elevation="1"
-            :to="`/news/${item.slug}`"
-          >
-            <v-card-text>
-              <div class="article-badges">
-                <PinnedBadge v-if="item.pinned" />
-                <DraftBadge v-if="item.draft" />
-                <CategoryBadge :category="item.category" />
-              </div>
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.summary }}</p>
-              <div class="news-card-footer">
-                <div class="news-date">{{ item.publishedAt }}</div>
-                <span class="read-more">
-                  {{ articleCardCtaLabel }}
-                  <v-icon icon="$arrowRight" size="16" aria-hidden="true" />
-                </span>
-              </div>
-            </v-card-text>
-          </v-card>
-        </div>
-
-        <v-card v-else class="news-empty-card" elevation="1">
-          <v-card-text>
-            <h3>{{ newsEmptyState.title }}</h3>
-            <p>{{ newsEmptyState.description }}</p>
-          </v-card-text>
-        </v-card>
       </div>
     </v-container>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-
 import CategoryBadge from './CategoryBadge.vue'
 import DraftBadge from './DraftBadge.vue'
 import PinnedBadge from './PinnedBadge.vue'
-import { articleCardCtaLabel, newsEmptyState } from '../content/news-copy'
 import { newsArticles } from '../content/news'
+import { newsEmptyState } from '../content/news-copy'
 
-const latestNews = computed(() => newsArticles.slice(0, 3))
+const latestNews = newsArticles.slice(0, 3)
 </script>
 
 <style scoped>
-.section {
-  padding-block: var(--section-padding-block);
-}
-
 .news-section {
+  padding-block: var(--space-4) var(--section-padding-block);
   background: var(--home-module-fill, var(--color-bg-deep));
 }
 
 .news-overview {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template:
+    'title all-news' auto
+    'entries entries' auto
+    / minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--grid-gap);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
-  margin-bottom: var(--space-6);
+  gap: var(--space-3) var(--grid-gap);
 }
 
 .section-title {
+  grid-area: title;
   margin: 0;
   color: var(--color-text);
   font-size: var(--font-size-section-title);
   font-weight: var(--font-weight-overline);
+  line-height: 1.15;
 }
 
 .all-news-link {
+  grid-area: all-news;
   justify-self: end;
 }
 
-.news-grid {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--grid-gap);
+.news-list,
+.news-empty {
+  grid-area: entries;
 }
 
-.news-empty-card {
-  grid-column: 1 / -1;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
-  background: var(--gradient-card-strong);
-}
-
-.news-empty-card :deep(.v-card-text) {
-  padding: var(--space-8);
-}
-
-.news-empty-card h3 {
+.news-list {
   margin: 0;
-  color: var(--color-text);
-  font-size: var(--font-size-card-title);
-  font-weight: var(--font-weight-heading);
+  padding: 0;
+  list-style: none;
 }
 
-.news-empty-card p {
-  max-width: 520px;
-  margin: var(--control-gap) 0 0;
-  color: var(--color-text-muted);
-  font-size: var(--type-body);
-  line-height: 1.75;
+.news-list li + li {
+  border-top: 1px solid var(--color-border);
 }
 
-.news-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 184px;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
-  background: var(--gradient-card-strong);
-  transition: border-color var(--md2-duration-shorter) var(--md2-easing-standard), box-shadow var(--md2-duration-shorter) var(--md2-easing-standard), transform var(--md2-duration-shorter) var(--md2-easing-standard);
-}
-
-.news-card:nth-child(2) {
-  animation-delay: 80ms;
-}
-
-.news-card:nth-child(3) {
-  animation-delay: 160ms;
-}
-
-.news-card :deep(.v-card-text) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 184px;
-  padding: var(--card-padding);
+.news-row {
+  display: grid;
+  grid-template-columns: minmax(var(--space-12), max-content) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--inline-gap) var(--grid-gap);
+  min-height: var(--button-height);
+  padding: var(--space-3) var(--inline-gap);
+  border-radius: var(--md2-radius-button);
 }
 
 .article-badges {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--inline-gap);
+  gap: var(--compact-gap);
 }
 
-.news-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--control-gap) var(--space-4);
-  margin-top: auto;
-  padding-top: var(--space-5);
+.news-title {
+  color: var(--color-text);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-subheading);
+  overflow-wrap: anywhere;
+}
+
+.news-date,
+.news-empty p {
+  color: var(--color-text-muted);
+  font-size: var(--type-meta);
 }
 
 .news-date {
-  /* §2.4: 时间从属标题与摘要,强调色留给阅读入口。 */
-  color: var(--color-text-muted);
-  font-size: var(--type-meta);
-  font-weight: var(--font-weight-meta);
+  justify-self: end;
 }
 
-.read-more {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--inline-gap);
-  color: var(--color-primary);
-  font-size: var(--type-meta);
-  font-weight: var(--font-weight-action);
-  white-space: nowrap;
-}
-
-.news-card h3 {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: var(--control-gap) 0 var(--inline-gap);
-  color: var(--color-text);
-  font-size: var(--font-size-card-title);
-  font-weight: var(--font-weight-subheading);
-  line-height: 1.35;
-  transition: color var(--md2-duration-shortest) var(--md2-easing-standard);
-  -webkit-box-orient: vertical;
-  /* §2.1、§1.3: 保留长公告标题中的关键说明。 */
-  -webkit-line-clamp: 2;
-}
-
-.news-card p {
-  display: -webkit-box;
-  overflow: hidden;
+.news-empty h3 {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: var(--type-body);
-  line-height: 1.7;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  font-size: var(--md2-type-h6);
+  font-weight: var(--font-weight-subheading);
+}
+
+.news-empty p {
+  margin: var(--inline-gap) 0 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .news-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-4px);
-  }
-
-  .news-card:hover h3 {
-    color: var(--color-secondary);
+  .news-row:hover {
+    background: var(--color-neutral-soft);
   }
 }
 
 @media (max-width: 840px) {
-  .news-grid {
-    grid-template-columns: 1fr;
+  .news-section {
+    padding-block-end: var(--space-8);
   }
 
   .news-overview {
-    gap: var(--space-5);
-    margin-bottom: 0;
+    grid-template:
+      'title'
+      'entries'
+      'all-news'
+      / minmax(0, 1fr);
   }
 
-  .section-title {
+  .news-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .news-title {
     grid-column: 1 / -1;
-  }
-
-  .all-news-link {
-    grid-column: 1 / -1;
-    justify-self: end;
-    order: 1;
-  }
-
-  .news-grid {
-    grid-column: 1 / -1;
-    order: 0;
-  }
-
-  .news-empty-card {
-    order: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .news-overview,
-  .news-card,
-  .news-empty-card {
-    animation: none;
+    grid-row: 2;
   }
 }
 </style>

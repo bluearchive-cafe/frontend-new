@@ -1,6 +1,8 @@
 <template>
   <div class="home-page">
     <HeroSection />
+    <LocalizationShowcase />
+    <HomeTaskSection />
     <NewsSection />
     <FloatingScrollHint />
   </div>
@@ -9,6 +11,8 @@
 <script setup lang="ts">
 import FloatingScrollHint from '../components/FloatingScrollHint.vue'
 import HeroSection from '../components/HeroSection.vue'
+import HomeTaskSection from '../components/HomeTaskSection.vue'
+import LocalizationShowcase from '../components/LocalizationShowcase.vue'
 import NewsSection from '../components/NewsSection.vue'
 </script>
 
