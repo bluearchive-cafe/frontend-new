@@ -3,7 +3,7 @@
 import { createApp, defineComponent, nextTick, type App } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import FloatingScrollHint from '../src/components/FloatingScrollHint.vue'
+import FloatingScrollHint from './FloatingScrollHint.vue'
 
 let mountedApp: App<Element> | undefined
 

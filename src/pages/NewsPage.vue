@@ -79,8 +79,7 @@ import CategoryBadge from '../components/CategoryBadge.vue'
 import DraftBadge from '../components/DraftBadge.vue'
 import PageHeading from '../components/PageHeading.vue'
 import PinnedBadge from '../components/PinnedBadge.vue'
-import { articleCardCtaLabel, newsEmptyState } from '../content/news-copy'
-import { newsArticles, newsCategories } from '../content/news'
+import { articleCardCtaLabel, newsArticles, newsCategories, newsEmptyState } from '../content/news'
 
 const allCategoryLabel = '全部'
 const selectedCategory = ref(allCategoryLabel)
@@ -104,7 +103,7 @@ const filteredArticles = computed(() => {
 })
 
 // 分类为空与站点无新闻是两种空状态:前者文案仅本页使用,后者与首页
-// 新闻区块共用 news-copy 的单一来源。
+// 新闻区块共用 news.ts 的单一来源。
 const emptyTitle = computed(() => newsArticles.length ? '这个分类暂时没有文章' : newsEmptyState.title)
 const emptyDescription = computed(() =>
   newsArticles.length

@@ -1,4 +1,4 @@
-// 静态站点内容单一来源:AboutSection 与 SiteFooter 从这里取数据,
+// 静态站点内容单一来源:AboutPage 与 SiteFooter 从这里取数据,
 // 与 src/content/downloads.ts 的内容数据策略保持一致。
 export interface SiteContentItem {
   icon: string

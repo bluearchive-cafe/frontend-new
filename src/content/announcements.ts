@@ -1,5 +1,5 @@
 // 站内公告的单一来源:AnnouncementDialog 只负责展示,是否已读由
-// src/utils/announcement-notice.ts 决定。id 用于统计,revision 用于让
+// src/utils/announcements.ts 决定。id 用于统计,revision 用于让
 // 内容更新后的公告对已读用户重新出现;两者共同组成 storage key。
 export interface AnnouncementAction {
   label: string

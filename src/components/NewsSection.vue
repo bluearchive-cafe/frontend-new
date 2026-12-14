@@ -35,8 +35,7 @@
 import CategoryBadge from './CategoryBadge.vue'
 import DraftBadge from './DraftBadge.vue'
 import PinnedBadge from './PinnedBadge.vue'
-import { newsArticles } from '../content/news'
-import { newsEmptyState } from '../content/news-copy'
+import { newsArticles, newsEmptyState } from '../content/news'
 
 const latestNews = newsArticles.slice(0, 3)
 </script>

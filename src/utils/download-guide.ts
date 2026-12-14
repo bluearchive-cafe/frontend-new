@@ -6,8 +6,7 @@ import {
 } from 'vue'
 
 import { trackDownloadClick } from './analytics'
-import { clientStatusNotice, type ClientStatusNotice } from './client-status-notice'
-import { useClientStatus } from './client-status'
+import { clientStatusNotice, useClientStatus, type ClientStatusNotice } from './client-status'
 import {
   filterVisiblePlatformLinks,
   platformLinks,

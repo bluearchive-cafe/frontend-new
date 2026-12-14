@@ -16,7 +16,7 @@ import { VIcon } from 'vuetify/components/VIcon'
 import { VList, VListItem } from 'vuetify/components/VList'
 import { VMenu } from 'vuetify/components/VMenu'
 
-import AboutSection from '../src/pages/AboutSection.vue'
+import AboutPage from '../src/pages/AboutPage.vue'
 import DownloadPage from '../src/pages/DownloadPage.vue'
 
 let app: App | undefined
@@ -118,7 +118,7 @@ describe('dialog focus recovery', () => {
   })
 
   it.each(['Enter', ' '])('opens the sponsor dialog with %j and returns focus after closing', async (key) => {
-    await mountPage(AboutSection)
+    await mountPage(AboutPage)
     const trigger = document.querySelector<HTMLElement>('[aria-haspopup="dialog"]')!
     expect(trigger.tagName).toBe('BUTTON')
     expect(trigger.getAttribute('role')).toBe('button')
@@ -133,7 +133,7 @@ describe('dialog focus recovery', () => {
   })
 })
 
-async function mountPage(component: typeof DownloadPage | typeof AboutSection) {
+async function mountPage(component: typeof DownloadPage | typeof AboutPage) {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [{ path: '/', component }]

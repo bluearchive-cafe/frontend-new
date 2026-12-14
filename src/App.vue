@@ -39,8 +39,7 @@ import AnnouncementBanner from './components/AnnouncementBanner.vue'
 import AnnouncementDialog from './components/AnnouncementDialog.vue'
 import AppHeader from './components/AppHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
-import { useAnnouncementBanner } from './utils/announcement-banner'
-import { useAnnouncementNotice } from './utils/announcement-notice'
+import { useAnnouncementBanner, useAnnouncementNotice } from './utils/announcements'
 
 const {
   banner,

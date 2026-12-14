@@ -2,17 +2,17 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Vue 3, TypeScript, Vuetify, and Vite single-page site. Application startup and routing live in `src/main.ts`, `src/App.vue`, and `src/router.ts`. Put route-level views in `src/pages/`, reusable UI in `src/components/`, shared browser logic in `src/utils/`, and theme or global styling in `src/theme.ts` and `src/styles/`. News metadata and Markdown articles belong under `src/content/`. Static files served unchanged are in `public/`; build and content-generation utilities are in `scripts/`. Tests sit beside TypeScript modules or their related script, using `*.test.ts` and `*.test.mjs`.
+This repository is a Vue 3, TypeScript, Vuetify, and Vite single-page site. Application startup and routing live in `src/main.ts`, `src/App.vue`, and `src/router.ts`. Put route-level views in `src/pages/`, reusable UI in `src/components/`, shared browser logic in `src/utils/`, browser/build shared route & SEO helpers in `src/shared/`, and theme or global styling in `src/theme.ts` and `src/styles/`. News metadata and Markdown articles belong under `src/content/`. Static files served unchanged are in `public/`; build and content-generation utilities are in `scripts/`. Unit tests sit beside their modules (`*.test.ts` and `*.test.mjs`), while cross-module contract and interaction tests live in `tests/`.
 
 ## Build, Test, and Development Commands
 
 Use Node.js 24 (minimum 24.11.0, see `.nvmrc` and `engines` in `package.json`), matching GitHub Actions, and install locked dependencies with `npm ci`.
 
-- `npm run dev`: optimize hero images, then start Vite on `127.0.0.1`.
+- `npm run dev`: optimize hero images, generate dev news (with drafts), and start Vite on `127.0.0.1`.
 - `npm test`: run the Vitest suite once.
 - `npm run typecheck`: run strict Vue and TypeScript checks without emitting files.
 - `npm run lint`: run ESLint over `src/`, `scripts/`, `tests/`, and `vite.config.ts` with the flat config in `eslint.config.js`.
-- `npm run build`: optimize assets, type-check, build `dist/`, prune originals, and generate Pages fallbacks and the sitemap.
+- `npm run build`: optimize hero images, generate prod news, type-check, build `dist/`, and run `scripts/postbuild.mjs` (prune hero originals, create static route pages/404, generate sitemap, verify dist assets).
 - `npm run preview`: serve the production build locally.
 
 Run `npm test`, `npm run lint`, and `npm run build` before submitting changes.
@@ -23,7 +23,7 @@ Follow the existing two-space indentation, single quotes in TypeScript, and no-s
 
 ## Testing Guidelines
 
-Vitest is the test framework; DOM-dependent tests declare the `jsdom` environment. Add focused tests beside changed utilities and scripts. Name suites after the exported behavior and write assertions for valid input, invalid input, and state cleanup where applicable. There is no configured coverage threshold.
+Vitest is the test framework; DOM-dependent tests declare the `jsdom` environment. Add focused behavioral tests beside changed utilities, components, and scripts, and keep cross-module invariant tests in `tests/`. Avoid brittle source-code string matching for styles or templates. Name suites after the exported behavior and clean up mounted DOM state in `afterEach`.
 
 ## Commit & Pull Request Guidelines
 

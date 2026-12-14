@@ -1,16 +1,97 @@
 // @vitest-environment jsdom
 
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+const { applyRouteSeoMock, trackNotFoundMock } = vi.hoisted(() => ({
+  applyRouteSeoMock: vi.fn(),
+  trackNotFoundMock: vi.fn()
+}))
+
+vi.mock('./utils/seo', () => ({
+  applyRouteSeo: applyRouteSeoMock
+}))
+
+vi.mock('./utils/analytics', () => ({
+  trackNotFound: trackNotFoundMock
+}))
+
+window.scrollTo = vi.fn()
 
 import router from './router'
 import { staticRoutes } from './shared/site-routes.mjs'
 
-describe('router route manifest', () => {
+type ScrollBehaviorArgs = Parameters<NonNullable<typeof router.options.scrollBehavior>>
+
+beforeEach(() => {
+  document.documentElement.style.setProperty('--anchor-offset', '72px')
+})
+
+afterEach(async () => {
+  await router.push('/')
+  applyRouteSeoMock.mockReset()
+  trackNotFoundMock.mockReset()
+  document.documentElement.style.removeProperty('--anchor-offset')
+  vi.unstubAllGlobals()
+})
+
+function resolved(path: string) {
+  return router.resolve(path) as unknown as ScrollBehaviorArgs[0]
+}
+
+describe('router', () => {
   it('registers every shared static route with the exact path', () => {
     const routesByName = new Map(router.getRoutes().map((route) => [route.name, route]))
 
     staticRoutes.forEach((definition) => {
       expect(routesByName.get(definition.name)?.path).toBe(definition.path)
+    })
+  })
+
+  describe('scrollBehavior', () => {
+    it('returns to the top instantly for plain navigation despite global smooth scrolling', () => {
+      const result = router.options.scrollBehavior?.(resolved('/news/hello-world'), resolved('/'), null)
+
+      expect(result).toEqual({ top: 0, behavior: 'instant' })
+    })
+
+    it('offsets in-page anchors by the shared --anchor-offset token', () => {
+      const result = router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), null)
+
+      expect(result).toEqual({ el: '#news', behavior: 'smooth', top: 72 })
+    })
+
+    it('scrolls to the same anchor without motion when reduced motion is requested', () => {
+      vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })))
+
+      const result = router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), null)
+
+      expect(result).toEqual({ el: '#news', behavior: 'auto', top: 72 })
+    })
+
+    it('honors a --anchor-offset override', () => {
+      document.documentElement.style.setProperty('--anchor-offset', '88px')
+
+      const overridden = router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), null)
+      expect(overridden).toEqual({ el: '#news', behavior: 'smooth', top: 88 })
+    })
+  })
+
+  describe('afterEach wiring', () => {
+    it('applies route SEO without tracking known routes', async () => {
+      await router.push('/download')
+
+      expect(applyRouteSeoMock).toHaveBeenCalledOnce()
+      const routed = applyRouteSeoMock.mock.calls[0][0] as { path: string }
+      expect(routed.path).toBe('/download')
+      expect(trackNotFoundMock).not.toHaveBeenCalled()
+    })
+
+    it('tracks not-found navigations after applying SEO', async () => {
+      await router.push('/missing-download')
+
+      expect(applyRouteSeoMock).toHaveBeenCalledOnce()
+      expect(trackNotFoundMock).toHaveBeenCalledOnce()
+      expect(trackNotFoundMock).toHaveBeenCalledWith('/missing-download')
     })
   })
 })
