@@ -29,6 +29,11 @@ Vitest is the test framework; DOM-dependent tests declare the `jsdom` environmen
 
 Use Conventional Commits, as shown in history: `feat: 添加下载方式`, `fix(seo): 完善 Organization JSON-LD`. Keep each commit focused; descriptions and bodies may be Chinese. Pull requests must explain the behavioral change, list verification commands, link related issues, and include screenshots for visible UI changes.
 
+## Project Rules
+
+- Do not use the middle dot character (U+00B7) in any project content, including code, comments, UI text, documentation, and commit messages.
+- Do not use Windows PowerShell 5 (`powershell.exe`, PowerShell 5.x) to run commands. Use PowerShell 7 (`pwsh`) or another shell instead; other shells are unaffected.
+
 ## Agent-Specific Instructions
 
 Never infer identifier spelling, key casing, paths, field structure, or configuration. Read the relevant source, tests, logs, or captured data first. If the exact value is absent, ask the maintainer to obtain it before editing.

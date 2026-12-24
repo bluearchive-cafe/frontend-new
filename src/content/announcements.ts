@@ -35,7 +35,7 @@ export const activeAnnouncements: SiteAnnouncement[] = [
   {
     id: 'publisher-transfer-2027',
     revision: 2,
-    eyebrow: '官方公告 · 账号迁移',
+    eyebrow: '官方公告：账号迁移',
     title: '日服《蔚蓝档案》发行商将变更为 NEXON',
     bannerSummary: '请在 2027 年 1 月 20 日维护前完成「账号迁移申请」。',
     lead: '2027 年 1 月起，日服《蔚蓝档案》（ブルーアーカイブ）的发行商将由 Yostar 变更为 NEXON。发行商变更维护已确定于 2027 年 1 月 20 日（周三）开始，若要继续使用当前游戏账号，请务必在维护开始前完成「账号迁移申请」。',
