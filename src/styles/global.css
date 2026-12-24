@@ -17,7 +17,7 @@
   --md2-elevation-menu: 0 5px 5px rgba(0, 0, 0, 0.32), 0 8px 10px rgba(0, 0, 0, 0.24);
   --md2-elevation-dialog: 0 12px 17px rgba(0, 0, 0, 0.36), 0 24px 38px rgba(0, 0, 0, 0.28);
   /* M2 暗色主题 scrim,模态抽屉与对话框共用。 */
-  --md2-scrim: rgba(0, 0, 0, 0.46);
+  --md2-scrim-opacity: 0.46;
   --md2-type-h3: 48px;
   --md2-type-h4: 34px;
   --md2-type-h5: 24px;
@@ -74,9 +74,11 @@
   /* GitHub 提示块五色中主题无对应角色的唯一保留色(important);其余四色映射主题 info/success/warning/error。 */
   --color-markdown-important: #a371f7;
   --color-text: rgb(var(--v-theme-on-surface));
-  --color-text-soft: rgba(229, 241, 255, 0.82);
-  --color-text-muted: rgba(229, 241, 255, 0.72);
-  --color-text-subtle: rgba(255, 255, 255, 0.58);
+  /* M2 文字强调层级:次级与辅助文本统一基于 on-surface 不透明度,
+     深浅主题均满足 12px 小字 4.5:1 对比度。 */
+  --color-text-soft: rgba(var(--v-theme-on-surface), 0.86);
+  --color-text-muted: rgba(var(--v-theme-on-surface), 0.8);
+  --color-text-subtle: rgba(var(--v-theme-on-surface), 0.74);
   --color-nav-muted: var(--color-text-muted);
   --color-border: rgba(var(--v-theme-on-surface), 0.12);
   --color-border-hover: rgba(var(--v-theme-primary), 0.46);
@@ -127,7 +129,8 @@
   --type-meta: var(--md2-type-body2);
   --type-action: var(--md2-type-button);
   --type-overline: var(--md2-type-overline);
-  --button-height: 42px;
+  /* 与 settings.scss 的 VBtn $button-height 保持同步,供自定义链接按钮对齐触控高度。 */
+  --button-height: 48px;
   --button-padding-inline: 16px;
   --font-size-display: var(--md2-type-h3);
   --font-size-page-title: var(--md2-type-h4);
@@ -150,9 +153,6 @@
     --md2-elevation-app-bar: 0 1px 4px rgba(0, 0, 0, 0.12);
     --md2-elevation-menu: 0 4px 12px rgba(0, 0, 0, 0.16);
     --md2-elevation-dialog: 0 12px 32px rgba(0, 0, 0, 0.2);
-    --color-text-soft: #494e62;
-    --color-text-muted: #5c6479;
-    --color-text-subtle: #5c6479;
     --color-card-soft: var(--md2-surface);
     --color-home-tint: var(--md2-background);
     --color-mark: #fff2aa;
@@ -222,7 +222,6 @@ body {
   :root {
     /* §3.5: 手机内页缩小纵向留白,沿用现有间距刻度。 */
     --page-padding-block: var(--space-8) var(--space-12);
-    --button-height: 48px;
     --type-body: var(--md2-type-body1);
     --type-meta: var(--md2-type-caption);
     --type-action: var(--md2-type-button);
@@ -235,25 +234,16 @@ body {
   }
 }
 
-.v-btn:not(.v-tab):not(.v-app-bar-nav-icon) {
-  font-family: inherit;
-  font-size: var(--type-action) !important;
-  font-weight: var(--font-weight-action);
-  height: var(--button-height) !important;
-  line-height: 1;
-  min-height: var(--button-height);
-  padding-inline: var(--button-padding-inline) !important;
-  border-radius: var(--md2-radius-button) !important;
-}
-
-.v-btn:not(.v-tab):not(.v-app-bar-nav-icon).v-btn--variant-elevated,
-.v-btn:not(.v-tab):not(.v-app-bar-nav-icon).v-btn--variant-flat {
-  box-shadow: var(--md2-elevation-button);
-}
-
-.v-card {
-  border: 0;
-  box-shadow: var(--md2-elevation-card);
+/* 卡片阴影与按钮高度/字重/行高由 settings.scss 的 Sass 变量与 elevation prop 输出,
+   这里不再用全局选择器覆盖 box-shadow 或 height,避免 elevation="0"/flat/disabled 失效。
+   暗色主题下仅对 elevation 1-4 的表面叠加对应 M2 高度白色叠层。 */
+@media (prefers-color-scheme: dark) {
+  .v-card.elevation-1,
+  .v-card.elevation-2,
+  .v-card.elevation-3,
+  .v-card.elevation-4 {
+    background-image: linear-gradient(var(--md2-surface-overlay-04), var(--md2-surface-overlay-04));
+  }
 }
 
 /* 内容列表统一使用可读的辅助文字色，避免 Vuetify 的透明度再次削弱对比。 */
@@ -263,7 +253,6 @@ body {
 
 .content-list .v-list-item-subtitle {
   color: var(--color-text-muted);
-  line-height: 1.6;
   opacity: 1;
 }
 
@@ -280,9 +269,11 @@ body {
   background-image: linear-gradient(var(--md2-surface-overlay-16), var(--md2-surface-overlay-16));
 }
 
-.v-overlay__content > .v-card,
-.v-dialog .v-card {
-  box-shadow: var(--md2-elevation-dialog) !important;
+/* VNavigationDrawer 字符串 scrim 只设置 background-color,默认 opacity: 0.2 仍需显式覆盖,
+   避免与 rgba alpha 双重相乘导致遮罩过浅。 */
+.v-navigation-drawer__scrim {
+  background-color: #000 !important;
+  opacity: var(--md2-scrim-opacity) !important;
 }
 
 .v-menu > .v-overlay__content {
@@ -290,7 +281,7 @@ body {
 }
 
 .v-menu > .v-overlay__content > .v-list {
-  background-image: linear-gradient(var(--md2-surface-overlay-08), var(--md2-surface-overlay-08)) !important;
+  background-image: linear-gradient(var(--md2-surface-overlay-08), var(--md2-surface-overlay-08));
   box-shadow: var(--md2-elevation-menu);
 }
 

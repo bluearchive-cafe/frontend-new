@@ -12,7 +12,8 @@
           </p>
         </div>
 
-        <div class="about-list" aria-label="站点说明">
+        <section class="about-list" aria-labelledby="about-points-title">
+          <h2 id="about-points-title" class="sr-only">项目特点</h2>
           <div v-for="item in aboutItems" :key="item.title" class="about-row">
             <v-icon :icon="item.icon" color="primary" size="24" aria-hidden="true" />
             <div>
@@ -20,7 +21,7 @@
               <p>{{ item.description }}</p>
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
       <section class="social-section" aria-labelledby="social-title">
@@ -28,7 +29,7 @@
           <h2 id="social-title">社交媒体</h2>
         </div>
 
-        <v-list class="content-list social-list" bg-color="transparent" :lines="false">
+        <v-list class="content-list social-list" bg-color="transparent" lines="two">
           <v-list-item
             v-for="link in socialLinks"
             :key="link.href"
@@ -57,7 +58,7 @@
           <p>你的支持将用于汉化内容、站点和工具的持续维护。</p>
         </div>
 
-        <v-list class="content-list social-list sponsor-list" bg-color="transparent" :lines="false">
+        <v-list class="content-list social-list sponsor-list" bg-color="transparent" lines="two">
           <v-list-item
             tag="button"
             type="button"
@@ -102,7 +103,7 @@
       </section>
     </v-container>
 
-    <v-dialog id="sponsor-dialog" v-model="isSponsorQrOpen" max-width="420" scrim="var(--md2-scrim)" aria-labelledby="sponsor-dialog-title" @after-leave="restoreSponsorFocus">
+    <v-dialog id="sponsor-dialog" v-model="isSponsorQrOpen" max-width="420" scrim="#000" opacity="0.46" aria-labelledby="sponsor-dialog-title" @after-leave="restoreSponsorFocus">
       <v-card class="sponsor-dialog">
         <v-card-text>
           <div class="sponsor-dialog-heading">

@@ -31,6 +31,8 @@ describe('DownloadPage download dialog wiring', () => {
 
     expect(container.querySelector('#download-dialog-title')?.textContent)
       .toContain('Android 平台：手动安装')
+    expect(container.querySelector('#download-dialog-variant-description')?.textContent?.trim())
+      .toBe('需要卸载官方原版客户端才能进行安装，建议参考文档提前备份游戏资源。')
     expect(container.querySelector('.variant-notice')?.textContent)
       .toContain('卸载官方原版客户端')
   })
@@ -71,6 +73,7 @@ function mountDownloadPage() {
   app.component('VDialog', passthroughComponent)
   app.component('VAlert', passthroughComponent)
   app.component('VIcon', emptyComponent)
+  app.component('VBtnGroup', passthroughComponent)
   app.component('VBtn', buttonComponent)
   app.mount(container)
   document.body.append(container)
@@ -108,8 +111,14 @@ function selectVariant(container: HTMLElement, platformName: string, variantName
   const item = [...platformCard?.querySelectorAll<HTMLElement>('.variant-menu > div') ?? []]
     .find((candidate) => candidate.getAttribute('title') === variantName)
 
-  expect(item, `variant item not found: ${platformName} / ${variantName}`).toBeDefined()
-  item?.click()
+  if (item) {
+    item.click()
+    return
+  }
+
+  const primaryButton = platformCard?.querySelector<HTMLButtonElement>('.platform-actions button')
+  expect(primaryButton?.textContent?.trim(), `primary variant mismatch for ${platformName}`).toBe(variantName)
+  primaryButton?.click()
 }
 
 async function flushUpdates() {

@@ -10,10 +10,10 @@ it('uses an accessible dark foreground for primary controls', () => {
     }
   })
 
-  expect(theme.computedThemes.value.blueArchiveDark.colors['on-primary']).toBe('#001e2d')
-  expect(theme.computedThemes.value.blueArchiveDark.colors.secondary).toBe('#65d8c4')
-  expect(theme.computedThemes.value.blueArchiveDark.colors.secondaryVariant).toBe('#2f9b8a')
-  expect(theme.computedThemes.value.blueArchiveDark.colors.accent).toBe('#65d8c4')
+  expect(theme.computedThemes.value.blueArchiveDark.colors['on-primary']).toBe('#001d36')
+  expect(theme.computedThemes.value.blueArchiveDark.colors.secondary).toBe('#6dd5c5')
+  expect(theme.computedThemes.value.blueArchiveDark.colors.secondaryVariant).toBe('#3ca393')
+  expect(theme.computedThemes.value.blueArchiveDark.colors.accent).toBe('#6dd5c5')
 })
 
 describe.each([

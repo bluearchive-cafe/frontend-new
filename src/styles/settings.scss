@@ -9,8 +9,26 @@
 // 使用相对 node_modules 路径是因为 vuetify 的 package.json exports
 // 未暴露 settings 与组件变量入口,bare specifier 在 Vite 下无法解析。
 
+// Vuetify 4 原生只输出 elevation-0 到 elevation-5 五级阴影;
+// 这里映射为 M2 1/2/4/8/24dp 阴影阶梯,让 elevation prop 与 elevated 按钮原生生效。
 @use '../../node_modules/vuetify/lib/styles/settings' with (
-  $body-font-family: ('Noto Sans', 'Noto Sans SC Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'HarmonyOS Sans SC', sans-serif)
+  $body-font-family: ('Noto Sans', 'Noto Sans SC Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'HarmonyOS Sans SC', sans-serif),
+  $shadow-key: (
+    0: 0 0 0 rgba(0, 0, 0, 0),
+    1: var(--md2-elevation-card),
+    2: var(--md2-elevation-button),
+    3: var(--md2-elevation-app-bar),
+    4: var(--md2-elevation-menu),
+    5: var(--md2-elevation-dialog)
+  ),
+  $shadow-ambient: (
+    0: (),
+    1: (),
+    2: (),
+    3: (),
+    4: (),
+    5: ()
+  )
 );
 
 // MD2 按钮:14px/500。行高 1 + flex 居中替代官方 2.6 的行盒方案;
@@ -18,7 +36,8 @@
 @use '../../node_modules/vuetify/lib/components/VBtn/variables' as vbtn with (
   $button-font-size: map.get($typography, 'button', 'size'),
   $button-font-weight: map.get($typography, 'button', 'weight'),
-  $button-height: 42px,
+  $button-height: 48px,
+  $button-border-radius: 4px,
   $button-line-height: 1,
   $button-text-letter-spacing: 0,
   $button-text-transform: none
@@ -32,7 +51,8 @@
   $list-item-title-letter-spacing: map.get($typography, 'subtitle-1', 'letter-spacing'),
   $list-item-subtitle-font-size: map.get($typography, 'body-2', 'size'),
   $list-item-subtitle-font-weight: map.get($typography, 'body-2', 'weight'),
-  $list-item-subtitle-letter-spacing: map.get($typography, 'body-2', 'letter-spacing')
+  $list-item-subtitle-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
+  $list-item-subtitle-line-height: map.get($typography, 'body-2', 'line-height')
 );
 
 // MD2 chip 标签:body-2。圆角钉回 4dp——Vuetify 4 默认 $chip-border-radius
@@ -43,14 +63,21 @@
   $chip-border-radius: 4px
 );
 
-// MD2 banner 标题:subtitle-2。当前 alert 均为纯文本,标题变量尚未被消费。
+// MD2 提示标题:subtitle-2;正文 alert 默认不设 title,提前钉回 M2 排印刻度。
 @use '../../node_modules/vuetify/lib/components/VAlert/variables' as valert with (
   $alert-title-font-size: map.get($typography, 'subtitle-2', 'size'),
   $alert-title-font-weight: map.get($typography, 'subtitle-2', 'weight'),
-  $alert-title-letter-spacing: map.get($typography, 'subtitle-2', 'letter-spacing')
+  $alert-title-letter-spacing: map.get($typography, 'subtitle-2', 'letter-spacing'),
+  $alert-title-line-height: map.get($typography, 'subtitle-2', 'line-height')
 );
 
-// MD2 卡片圆角:8px。
+// MD2 卡片圆角:8px(按 ADR 0001 的视觉决策)。
 @use '../../node_modules/vuetify/lib/components/VCard/variables' as vcard with (
   $card-border-radius: 8px
+);
+
+// VDialog 单独取 $border-radius-root(默认 4px)并直接作用于弹窗卡片,
+// 此处同步为 8px,避免页面再写局部 border-radius 补丁。
+@use '../../node_modules/vuetify/lib/components/VDialog/variables' as vdialog with (
+  $dialog-border-radius: 8px
 );

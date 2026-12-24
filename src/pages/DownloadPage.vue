@@ -42,74 +42,81 @@
               </v-chip>
             </div>
 
+            <p v-if="platform.disabled" class="variant-unavailable">
+              <v-icon icon="$infoOutline" size="16" aria-hidden="true" />
+              {{ platform.disabledHint || '暂不可用' }}
+            </p>
+
             <div class="platform-actions">
-              <template v-if="platform.disabled">
-                <v-btn
-                  color="secondary"
-                  variant="outlined"
-                  disabled
-                  prepend-icon="$infoOutline"
-                >
-                  {{ platform.disabledHint || '暂不可用' }}
-                </v-btn>
-              </template>
-              <template v-else-if="platform.variants.length > 1">
-                <v-menu location="bottom start" :offset="8">
-                  <template #activator="{ props }">
-                    <v-btn
-                      v-bind="props"
-                      :aria-label="`${platform.name}：查看下载选项`"
-                      color="primary"
-                      variant="flat"
-                      prepend-icon="$download"
-                      append-icon="$chevronDown"
-                      @click="rememberDownloadTrigger"
-                      @focus="rememberDownloadTrigger"
-                    >
-                      查看下载选项
-                    </v-btn>
-                  </template>
-
-                  <v-list class="content-list variant-menu" density="comfortable" :lines="false" role="menu" :aria-label="`${platform.name}下载选项`">
-                    <v-list-item
-                      v-for="variant in platform.variants"
-                      :key="variant.name"
-                      tag="button"
-                      type="button"
-                      role="menuitem"
-                      :title="variant.name"
-                      :subtitle="variant.description"
-                      @click="openDownloadGuide(platform, variant)"
-                    >
-                      <template #append>
-                        <v-chip
-                          v-if="variant.recommended"
-                          class="recommended-chip"
-                          color="primary"
-                          size="x-small"
-                          variant="outlined"
-                        >
-                          推荐
-                        </v-chip>
-                      </template>
-                    </v-list-item>
-                  </v-list>
-                </v-menu>
-              </template>
-
-              <template v-else>
-                <v-btn
-                  color="primary"
-                  variant="flat"
-                  prepend-icon="$download"
-                  @click="rememberDownloadTrigger($event); openDownloadGuide(platform, platform.variants[0])"
-                >
-                  {{ singleVariantButtonText(platform.variants[0]) }}
-                </v-btn>
-              </template>
-
               <v-btn
+                v-if="platform.disabled"
+                color="primary"
+                disabled
+                prepend-icon="$download"
+              >
+                暂不可用
+              </v-btn>
+              <template v-else-if="primaryVariant(platform)">
+                <v-btn-group class="download-group" divided>
+                  <v-btn
+                    class="download-primary"
+                    color="primary"
+                    :flat="false"
+                    prepend-icon="$download"
+                    @click="rememberDownloadTrigger($event); openDownloadGuide(platform, primaryVariant(platform)!)"
+                  >
+                    {{ primaryVariant(platform)!.name }}
+                  </v-btn>
+
+                  <v-menu
+                    v-if="otherVariants(platform).length > 0"
+                    location="bottom end"
+                    :offset="8"
+                  >
+                    <template #activator="{ props }">
+                      <v-btn
+                        v-bind="props"
+                        class="download-more"
+                        color="primary"
+                        :flat="false"
+                        icon="$chevronDown"
+                        density="comfortable"
+                        :aria-label="`${platform.name}：其他下载方式`"
+                        @click="rememberDownloadTrigger"
+                        @focus="rememberDownloadTrigger"
+                      />
+                    </template>
+
+                    <v-list class="content-list variant-menu" density="comfortable" lines="two" role="menu" :aria-label="`${platform.name}其他下载方式`">
+                      <v-list-item
+                        v-for="variant in otherVariants(platform)"
+                        :key="variant.name"
+                        tag="button"
+                        type="button"
+                        role="menuitem"
+                        :title="variant.name"
+                        :subtitle="variant.description"
+                        @click="openDownloadGuide(platform, variant)"
+                      >
+                        <template v-if="variant.recommended" #append>
+                          <v-chip
+                            class="recommended-chip"
+                            color="primary"
+                            size="x-small"
+                            variant="outlined"
+                          >
+                            推荐
+                          </v-chip>
+                        </template>
+                      </v-list-item>
+                    </v-list>
+                  </v-menu>
+                </v-btn-group>
+              </template>
+              <v-btn
+                class="platform-doc-link"
                 variant="text"
+                color="primary"
                 :href="platform.docUrl"
                 :target="platform.docExternal ? '_blank' : undefined"
                 :rel="platform.docExternal ? 'noopener noreferrer' : undefined"
@@ -129,7 +136,7 @@
         </div>
 
         <!-- §1.3: 文档说明完整换行,不受固定行数限制。 -->
-        <v-list class="content-list docs-list" bg-color="transparent" :lines="false">
+        <v-list class="content-list docs-list" bg-color="transparent" lines="two">
           <v-list-item
             v-for="doc in documentLinks"
             :key="doc.title"
@@ -153,7 +160,7 @@
       </section>
     </v-container>
 
-    <v-dialog v-model="downloadDialog" max-width="520" scrim="var(--md2-scrim)" aria-labelledby="download-dialog-title" @after-leave="restoreDownloadFocus">
+    <v-dialog v-model="downloadDialog" max-width="520" scrollable scrim="#000" opacity="0.46" aria-labelledby="download-dialog-title" aria-describedby="download-dialog-variant-description" @after-leave="restoreDownloadFocus">
       <v-card class="download-dialog">
         <v-card-text>
           <div class="dialog-head">
@@ -161,8 +168,12 @@
             <h2 id="download-dialog-title">{{ selectedDownloadTitle }}</h2>
           </div>
 
-          <p v-if="!selectedVariant?.notice" class="dialog-copy">
-            下载前建议先查看安装文档，确认系统版本、权限设置和常见问题处理方式。
+          <p
+            v-if="selectedVariant"
+            id="download-dialog-variant-description"
+            class="dialog-copy variant-description"
+          >
+            {{ selectedVariant?.description || '下载前建议先查看安装文档，确认系统版本、权限设置和常见问题处理方式。' }}
           </p>
 
           <div
@@ -197,25 +208,18 @@
             如果下载没有开始，请重新点击继续下载，或先查看安装文档确认浏览器与系统权限设置。
           </v-alert>
 
-          <div class="dialog-actions">
-            <v-btn variant="text" @click="downloadDialog = false">
+        </v-card-text>
+
+        <v-divider class="dialog-divider" />
+        <v-card-actions class="dialog-actions">
+          <div class="dialog-primary-actions">
+            <v-btn @click="downloadDialog = false">
               稍后再说
-            </v-btn>
-            <v-btn
-              v-if="selectedPlatform"
-              color="primary"
-              variant="text"
-              :href="selectedPlatform.docUrl"
-              :target="selectedPlatform.docExternal ? '_blank' : undefined"
-              :rel="selectedPlatform.docExternal ? 'noopener noreferrer' : undefined"
-              append-icon="$arrowRight"
-            >
-              查看安装文档
             </v-btn>
             <v-btn
               v-if="selectedVariant"
               color="primary"
-              variant="flat"
+              :slim="false"
               :href="selectedVariant.downloadUrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -225,7 +229,7 @@
               继续下载
             </v-btn>
           </div>
-        </v-card-text>
+        </v-card-actions>
       </v-card>
     </v-dialog>
   </section>
@@ -238,7 +242,6 @@ import { useRoute } from 'vue-router'
 import PageHeading from '../components/PageHeading.vue'
 import {
   documentLinks,
-  type DownloadVariant,
   type PlatformLink
 } from '../content/downloads'
 import { clientPlatformColorStyle } from '../content/status-resources'
@@ -247,8 +250,8 @@ import { useDownloadGuide } from '../utils/download-guide'
 const route = useRoute()
 const downloadTrigger = shallowRef<HTMLElement | null>(null)
 
-function rememberDownloadTrigger(event: Event) {
-  if (event.currentTarget instanceof HTMLElement) {
+function rememberDownloadTrigger(event?: Event) {
+  if (event?.currentTarget instanceof HTMLElement) {
     downloadTrigger.value = event.currentTarget
   }
 }
@@ -257,13 +260,14 @@ function restoreDownloadFocus() {
   if (downloadTrigger.value?.isConnected) {
     downloadTrigger.value.focus({ preventScroll: true })
   }
+
+  downloadTrigger.value = null
 }
 
 const {
   visiblePlatformLinks,
   downloadDialog,
   downloadAttempted,
-  selectedPlatform,
   selectedVariant,
   selectedDownloadTitle,
   selectedStatusNotice,
@@ -275,9 +279,15 @@ function platformTags(platform: PlatformLink) {
   return platform.tags ?? []
 }
 
-function singleVariantButtonText(variant: DownloadVariant) {
-  return `下载${variant.name}`
+function primaryVariant(platform: PlatformLink) {
+  return platform.variants.find((variant) => variant.recommended) ?? platform.variants[0]
 }
+
+function otherVariants(platform: PlatformLink) {
+  const primary = primaryVariant(platform)
+  return platform.variants.filter((variant) => variant !== primary)
+}
+
 </script>
 
 <style scoped>
@@ -326,11 +336,11 @@ function singleVariantButtonText(variant: DownloadVariant) {
   animation-delay: 240ms;
 }
 
-.platform-card :deep(.v-card-text) {
+.platform-card :deep(> .v-card-text) {
   display: flex;
   min-height: 100%;
   flex-direction: column;
-  padding: var(--card-padding-large) !important;
+  padding: var(--card-padding-large);
 }
 
 .platform-head {
@@ -371,7 +381,7 @@ function singleVariantButtonText(variant: DownloadVariant) {
 .variant-menu {
   min-width: min(320px, calc(100vw - 32px));
   border-radius: var(--radius-card);
-  background-color: var(--color-surface) !important;
+  background-color: var(--color-surface);
 }
 
 .variant-menu :deep(.v-list-item) {
@@ -384,14 +394,17 @@ function singleVariantButtonText(variant: DownloadVariant) {
   font-weight: var(--font-weight-subheading);
 }
 
-.platform-meta :deep(.v-chip),
-.recommended-chip {
-  border-radius: var(--md2-radius-button);
-}
-
 .platform-meta :deep(.v-chip) {
   border-width: var(--border-decorative);
-  color: var(--color-text-muted) !important;
+}
+
+.variant-unavailable {
+  display: flex;
+  align-items: center;
+  gap: var(--compact-gap);
+  margin: var(--space-5) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--md2-type-body2);
 }
 
 .platform-actions {
@@ -400,8 +413,18 @@ function singleVariantButtonText(variant: DownloadVariant) {
   flex-wrap: wrap;
   gap: var(--control-gap);
   margin-top: auto;
-  padding-top: var(--space-6);
+  padding-top: var(--space-3);
 }
+
+.download-group {
+  overflow: visible;
+}
+
+.download-group :deep(.download-primary) {
+  border-inline-end-color: rgba(var(--v-theme-on-primary), 0.32);
+}
+
+
 
 .docs-section {
   display: grid;
@@ -415,7 +438,7 @@ function singleVariantButtonText(variant: DownloadVariant) {
 
 .docs-list {
   border-radius: var(--radius-card);
-  background: var(--color-card-soft) !important;
+  background-color: var(--color-card-soft);
 }
 
 .docs-list :deep(.v-list-item) {
@@ -423,12 +446,11 @@ function singleVariantButtonText(variant: DownloadVariant) {
 }
 
 .download-dialog {
-  border-radius: var(--radius-card);
   background-color: var(--color-surface);
 }
 
-.download-dialog :deep(.v-card-text) {
-  padding: var(--card-padding-large) !important;
+.download-dialog :deep(> .v-card-text) {
+  padding: var(--card-padding-large);
 }
 
 .dialog-head p {
@@ -450,6 +472,11 @@ function singleVariantButtonText(variant: DownloadVariant) {
   margin: var(--space-5) 0 0;
   color: var(--color-text-muted);
   line-height: 1.75;
+}
+
+.variant-description {
+  font-size: var(--md2-type-body1);
+  color: var(--color-text);
 }
 
 .variant-notice {
@@ -479,13 +506,22 @@ function singleVariantButtonText(variant: DownloadVariant) {
   margin-top: var(--space-5);
 }
 
+.dialog-divider {
+  margin-inline: var(--card-padding-large);
+  width: auto;
+}
+
 .dialog-actions {
-  display: flex;
-  align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: var(--control-gap);
-  margin-top: var(--space-6);
+  padding: var(--space-3) var(--card-padding-large);
+}
+
+.dialog-primary-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
 }
 
 @media (max-width: 840px) {
@@ -507,9 +543,34 @@ function singleVariantButtonText(variant: DownloadVariant) {
     flex-direction: column;
   }
 
+  .platform-actions > .v-btn,
+  .download-group {
+    width: 100%;
+  }
+
+  .download-group :deep(.download-primary) {
+    flex: 1 1 auto;
+  }
+
+  .download-group :deep(.download-more) {
+    flex: 0 0 var(--button-height);
+    width: var(--button-height);
+  }
+
   .dialog-actions {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .dialog-primary-actions {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 100%;
+    flex-direction: column;
+  }
+
+  .dialog-actions :deep(.v-btn) {
+    width: 100%;
   }
 }
 
@@ -520,12 +581,9 @@ function singleVariantButtonText(variant: DownloadVariant) {
   }
 }
 
+/* 不可用平台保持文字对比度与正常边框层级,仅通过原生 disabled 按钮与说明文字传达状态。 */
 .platform-card--disabled {
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.platform-card--disabled .platform-actions {
-  pointer-events: auto;
+  border: var(--border-decorative) dashed var(--color-neutral-border);
+  background: var(--color-neutral-soft);
 }
 </style>

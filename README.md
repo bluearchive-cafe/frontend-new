@@ -2,6 +2,8 @@
 
 蔚蓝咖啡厅（BlueArchive.Cafe）官网前端，使用 Vue 3、TypeScript、Vuetify 4 与 Vite 构建，部署于 GitHub Pages / ESA。
 
+界面严格遵循 Material Design 2 规范（见 `docs/adr/0001-adopt-material-2-on-vuetify-4.md`），业务与下载引导术语定义见根目录 `GLOSSARY.md`。
+
 ## 页面
 
 | 路由 | 说明 |

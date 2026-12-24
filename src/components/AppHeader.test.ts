@@ -112,6 +112,21 @@ describe('AppHeader navigation behavior', () => {
     expect(document.activeElement).not.toBe(trigger)
   })
 
+  it('closes the temporary drawer when the viewport grows past 960px', async () => {
+    const container = mountHeader()
+    const trigger = container.querySelector<HTMLButtonElement>('[aria-label="打开菜单"]')!
+
+    trigger.click()
+    await nextTick()
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+
+    window.innerWidth = 1200
+    window.dispatchEvent(new Event('resize'))
+    await nextTick()
+
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  })
+
   it('removes its global keyboard listener when unmounted', () => {
     const removeEventListener = vi.spyOn(window, 'removeEventListener')
     mountHeader()

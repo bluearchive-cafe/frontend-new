@@ -10,6 +10,9 @@
         v-if="hasCategoryFilter"
         v-model="selectedCategory"
         class="category-filter"
+        color="primary"
+        variant="outlined"
+        divided
         mandatory
         aria-label="文章分类筛选"
       >
@@ -18,8 +21,6 @@
           :key="category"
           :value="category"
           :aria-pressed="selectedCategory === category"
-          :color="selectedCategory === category ? 'primary' : undefined"
-          :variant="selectedCategory === category ? 'flat' : 'outlined'"
         >
           {{ category }}<span class="category-count">{{ getCategoryCount(category) }}</span>
         </v-btn>
@@ -62,7 +63,7 @@
         <v-card-text class="empty-content">
           <h2>{{ emptyTitle }}</h2>
           <p>{{ emptyDescription }}</p>
-          <v-btn v-if="newsArticles.length" color="primary" variant="flat" @click="selectedCategory = allCategoryLabel">
+          <v-btn v-if="newsArticles.length" color="primary" @click="selectedCategory = allCategoryLabel">
             查看全部新闻
           </v-btn>
         </v-card-text>
@@ -120,21 +121,28 @@ const emptyDescription = computed(() =>
 }
 
 .category-filter {
-  gap: var(--control-gap);
   margin-bottom: var(--space-6);
 }
 
-.category-filter :deep(.v-btn--variant-outlined) {
-  border: thin solid currentColor;
-}
-
-.category-filter :deep(.v-btn) {
-  transition-property: box-shadow, transform, opacity;
-}
-
 .category-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 20px;
   margin-left: var(--inline-gap);
-  font-size: var(--type-meta);
+  padding-inline: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+  color: var(--color-text);
+  font-size: var(--md2-type-caption);
+  font-weight: var(--font-weight-meta);
+  line-height: 1;
+}
+
+.category-filter :deep(.v-btn--active .category-count) {
+  background: var(--color-primary);
+  color: rgb(var(--v-theme-on-primary));
 }
 
 .article-list {
@@ -236,9 +244,7 @@ const emptyDescription = computed(() =>
 
 @media (hover: hover) and (pointer: fine) {
   .article-card:hover {
-    border-color: var(--color-border-hover);
     box-shadow: var(--shadow-hover);
-    transform: translateY(-4px);
   }
 
   .article-card:hover h2 {

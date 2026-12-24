@@ -1,11 +1,12 @@
 <template>
   <v-app-bar class="app-header" color="surface" elevation="4" :height="appBarHeight">
     <v-app-bar-nav-icon
+      ref="menuTrigger"
       class="mobile-menu"
+      density="comfortable"
       aria-label="打开菜单"
       :aria-expanded="drawer ? 'true' : 'false'"
       aria-controls="app-drawer"
-      ref="menuTrigger"
       @click="drawer = true"
     />
 
@@ -59,11 +60,10 @@
     id="app-drawer"
     v-model="drawer"
     temporary
-    location="left"
+    :mobile-breakpoint="961"
     color="surface"
-    scrim="var(--md2-scrim)"
+    scrim
     retain-focus
-    @keydown.esc="closeDrawer"
   >
     <v-list>
       <v-list-item
@@ -73,8 +73,13 @@
         :title="item.label"
         :active="item.isActive()"
         color="primary"
+        min-height="48"
         @click="() => closeDrawerFromDestination(item.to)"
-      />
+      >
+        <template #prepend>
+          <v-icon :icon="item.icon" size="22" aria-hidden="true" />
+        </template>
+      </v-list-item>
     </v-list>
   </v-navigation-drawer>
 </template>
@@ -115,10 +120,19 @@ function matchesPath(path: string) {
   return route.path === path || route.path.startsWith(`${path}/`)
 }
 
+const navIcons: Record<string, string> = {
+  home: '$homeOutline',
+  news: '$newspaperVariantOutline',
+  download: '$downloadOutline',
+  status: '$pulse',
+  about: '$infoOutline'
+}
+
 const navItems = staticRoutes.map((item) => ({
   label: item.label,
   value: item.name,
   to: item.path,
+  icon: navIcons[item.name] ?? '$linkVariant',
   isActive: () => matchesPath(item.path)
 }))
 
@@ -144,12 +158,22 @@ function handleGlobalKeydown(event: KeyboardEvent) {
   }
 }
 
+// 常量 temporary 下 Vuetify 的 isTemporary 不随 resize 变化,跨过 960px 时需主动收起抽屉,
+// 避免桌面端残留被隐藏的临时抽屉与遮罩。
+function handleResize() {
+  if (window.innerWidth > 960 && drawer.value) {
+    closeDrawer()
+  }
+}
+
 onMounted(() => {
   window.addEventListener('keydown', handleGlobalKeydown)
+  window.addEventListener('resize', handleResize)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleGlobalKeydown)
+  window.removeEventListener('resize', handleResize)
 })
 </script>
 
@@ -224,7 +248,7 @@ onBeforeUnmount(() => {
   display: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .header-inner {
     display: none;
   }

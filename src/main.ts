@@ -15,6 +15,10 @@ import { createVuetify, type VuetifyOptions } from 'vuetify'
 import {
   mdiAccountOutline,
   mdiAccountGroupOutline,
+  mdiHomeOutline,
+  mdiNewspaperVariantOutline,
+  mdiDownloadOutline,
+  mdiPulse,
   mdiAlertCircleOutline,
   mdiAndroid,
   mdiApple,
@@ -63,6 +67,10 @@ const vuetifyOptions: VuetifyOptions = {
       ...aliases,
       accountOutline: mdiAccountOutline,
       accountGroupOutline: mdiAccountGroupOutline,
+      homeOutline: mdiHomeOutline,
+      newspaperVariantOutline: mdiNewspaperVariantOutline,
+      downloadOutline: mdiDownloadOutline,
+      pulse: mdiPulse,
       alertCircleOutline: mdiAlertCircleOutline,
       android: mdiAndroid,
       apple: mdiApple,
@@ -106,9 +114,16 @@ const vuetifyOptions: VuetifyOptions = {
     }
   },
   defaults: {
-    // 按钮高度/圆角、卡片圆角等视觉参数的单一来源在 styles/settings.scss
-    // 与 styles/global.css(VBtn/VCard 的 !important 覆盖与组件 Sass 变量),
-    // 此处不再重复设置,避免双源漂移。
+    // 圆角与按钮高度单一来源在 settings.scss 的 Sass 变量;这里集中默认变体与层级,
+    // 让页面上的 elevation/border 属性真实生效,不再被全局 !important 覆盖。
+    VCard: {
+      elevation: 1
+    },
+    // 圆角由 settings.scss 的 $chip-border-radius(4px)单一控制;
+    // 默认变体设为 outlined,避免 Vuetify 4 默认 tonal 带出 M3 surface-variant 色。
+    VChip: {
+      variant: 'outlined'
+    },
     VAppBarNavIcon: {
       rounded: 'circle'
     }

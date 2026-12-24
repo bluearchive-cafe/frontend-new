@@ -1,9 +1,16 @@
 <template>
   <Transition name="scroll-hint">
-    <a v-if="visible" class="scroll-hint" href="#news" data-easter-egg="off">
-      <v-icon icon="$arrowDown" size="20" aria-hidden="true" />
-      <span>查看更新动态</span>
-    </a>
+    <v-btn
+      v-if="visible"
+      class="scroll-hint"
+      href="#news"
+      rounded="pill"
+      variant="flat"
+      prepend-icon="$arrowDown"
+      data-easter-egg="off"
+    >
+      查看更新动态
+    </v-btn>
   </Transition>
 </template>
 
@@ -34,33 +41,22 @@ onBeforeUnmount(() => {
   left: 50%;
   bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 1200;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--compact-gap);
   max-width: calc(100vw - 2 * var(--space-5));
-  height: 40px;
-  padding-inline: var(--space-4);
+  height: auto;
+  min-height: 48px;
   border: 1px solid var(--color-primary-border-strong);
-  border-radius: 999px;
   background: color-mix(in srgb, var(--md2-surface) 86%, var(--color-primary));
   color: var(--color-text);
-  box-shadow: var(--md2-elevation-button);
+  box-shadow: var(--md2-elevation-menu);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  font-size: var(--md2-type-button);
-  font-weight: var(--font-weight-action);
   white-space: nowrap;
-  cursor: pointer;
   translate: -50% 0;
 }
 
 .scroll-hint:hover {
   border-color: var(--color-border-hover);
   box-shadow: var(--shadow-hover);
-}
-
-.scroll-hint:active {
-  box-shadow: var(--md2-elevation-button);
 }
 
 .scroll-hint-enter-active,

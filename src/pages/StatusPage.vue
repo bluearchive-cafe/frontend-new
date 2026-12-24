@@ -590,16 +590,6 @@ function stopToolbarLoading() {
   white-space: nowrap;
 }
 
-.status-chip::before {
-  width: 6px;
-  height: 6px;
-  margin-right: var(--compact-gap);
-  border-radius: 999px;
-  background: currentColor;
-  content: "";
-  flex: 0 0 auto;
-}
-
 .status-chip[data-status-state="success"] {
   border-color: var(--color-success-border);
   background: var(--color-success-soft);

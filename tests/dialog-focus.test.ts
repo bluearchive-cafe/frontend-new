@@ -8,7 +8,9 @@ import { VApp } from 'vuetify/components/VApp'
 import { VAlert } from 'vuetify/components/VAlert'
 import { VAvatar } from 'vuetify/components/VAvatar'
 import { VBtn } from 'vuetify/components/VBtn'
-import { VCard, VCardText } from 'vuetify/components/VCard'
+import { VBtnGroup } from 'vuetify/components/VBtnGroup'
+import { VCard, VCardActions, VCardText } from 'vuetify/components/VCard'
+import { VDivider } from 'vuetify/components/VDivider'
 import { VChip } from 'vuetify/components/VChip'
 import { VDialog } from 'vuetify/components/VDialog'
 import { VContainer } from 'vuetify/components/VGrid'
@@ -18,6 +20,7 @@ import { VMenu } from 'vuetify/components/VMenu'
 
 import AboutPage from '../src/pages/AboutPage.vue'
 import DownloadPage from '../src/pages/DownloadPage.vue'
+import { platformLinks } from '../src/content/downloads'
 
 let app: App | undefined
 
@@ -52,14 +55,16 @@ describe('dialog focus recovery', () => {
     trigger.focus()
     trigger.click()
 
+    const linux = platformLinks.find((item) => item.key === 'linux')!
     await vi.waitFor(() => {
-      expect(document.querySelector('#download-dialog-title')?.textContent).toBe('Linux 平台：Cafe Launcher')
+      expect(document.querySelector('#download-dialog-title')?.textContent)
+        .toBe(`${linux.name}：${linux.variants[0].name}`)
     })
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!
     expect(dialog.querySelector('.variant-notice')?.textContent).toContain('实验性支持')
     expect(dialog.querySelector('.client-status-notice')).toBeNull()
     expect(dialog.querySelector('a[href="https://github.com/bluearchive-cafe/Cafe.Launcher.Avalonia/releases"]')).not.toBeNull()
-    expect(dialog.querySelector('a[href="https://docs.bluearchive.cafe/cafe-launcher/installation"]')).not.toBeNull()
+    expect(dialog.querySelector('a[href="https://docs.bluearchive.cafe/cafe-launcher/installation"]')).toBeNull()
 
     await closeDialog()
     await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
@@ -67,15 +72,14 @@ describe('dialog focus recovery', () => {
 
   it('returns focus to the platform entry after a menu selection and Escape', async () => {
     await mountPage(DownloadPage)
-    const trigger = [...document.querySelectorAll<HTMLButtonElement>('button')]
-      .find((button) => button.textContent?.includes('查看下载选项'))!
+    const trigger = document.querySelector<HTMLButtonElement>('[aria-label="Android 平台：其他下载方式"]')!
     trigger.focus()
     trigger.click()
 
     await vi.waitFor(() => {
       expect(document.querySelector('.variant-menu .v-list-item')).not.toBeNull()
     })
-    expect(trigger.getAttribute('aria-label')).toBe('Android 平台：查看下载选项')
+    expect(trigger.getAttribute('aria-label')).toBe('Android 平台：其他下载方式')
     expect(document.querySelector('.variant-menu')?.getAttribute('role')).toBe('menu')
     const option = document.querySelector<HTMLElement>('.variant-menu .v-list-item')!
     expect(option.tagName).toBe('BUTTON')
@@ -91,7 +95,7 @@ describe('dialog focus recovery', () => {
 
   it.each(['ArrowDown', 'ArrowUp'])('returns focus to the current platform after opening with %s', async (key) => {
     await mountPage(DownloadPage)
-    const previousTrigger = document.querySelector<HTMLButtonElement>('[aria-label="iOS 平台：查看下载选项"]')!
+    const previousTrigger = document.querySelector<HTMLButtonElement>('[aria-label="iOS 平台：其他下载方式"]')!
     previousTrigger.focus()
     previousTrigger.click()
 
@@ -102,7 +106,7 @@ describe('dialog focus recovery', () => {
     await closeDialog()
     await vi.waitFor(() => expect(document.activeElement).toBe(previousTrigger))
 
-    const trigger = document.querySelector<HTMLButtonElement>('[aria-label="Android 平台：查看下载选项"]')!
+    const trigger = document.querySelector<HTMLButtonElement>('[aria-label="Android 平台：其他下载方式"]')!
     trigger.focus()
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
 
@@ -140,7 +144,7 @@ async function mountPage(component: typeof DownloadPage | typeof AboutPage) {
   })
   await router.push('/')
   const vuetify = createVuetify({
-    components: { VApp, VAlert, VAvatar, VBtn, VCard, VCardText, VChip, VDialog, VContainer, VIcon, VList, VListItem, VMenu },
+    components: { VApp, VAlert, VAvatar, VBtn, VBtnGroup, VCard, VCardActions, VCardText, VChip, VDialog, VDivider, VContainer, VIcon, VList, VListItem, VMenu },
     icons: {
       aliases: Object.fromEntries([
         'android', 'appleIos', 'microsoftWindows', 'apple', 'linux', 'download', 'chevronDown',

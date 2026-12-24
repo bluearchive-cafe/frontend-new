@@ -3,7 +3,8 @@
     v-model="open"
     max-width="560"
     scrollable
-    scrim="var(--md2-scrim)"
+    scrim="#000"
+    opacity="0.46"
     z-index="2600"
     aria-labelledby="announcement-dialog-title"
     aria-describedby="announcement-dialog-lead"
@@ -48,16 +49,20 @@
           </a>
         </p>
 
-        <div class="announcement-actions">
-          <v-btn variant="text" @click="closeWithAcknowledge">
+      </v-card-text>
+
+      <v-divider class="announcement-divider" />
+      <v-card-actions class="announcement-actions">
+        <v-btn variant="outlined" :slim="false" @click="openArticle">
+          {{ announcement.newsAction.label }}
+        </v-btn>
+        <div class="announcement-primary-actions">
+          <v-btn @click="closeWithAcknowledge">
             我知道了
-          </v-btn>
-          <v-btn variant="text" @click="openArticle">
-            {{ announcement.newsAction.label }}
           </v-btn>
           <v-btn
             color="primary"
-            variant="flat"
+            :slim="false"
             :href="announcement.primaryAction.href"
             target="_blank"
             rel="noopener noreferrer"
@@ -67,7 +72,7 @@
             {{ announcement.primaryAction.label }}
           </v-btn>
         </div>
-      </v-card-text>
+      </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
@@ -135,12 +140,11 @@ function restoreFocus() {
 
 <style scoped>
 .announcement-dialog {
-  border-radius: var(--radius-card);
   background-color: var(--color-surface);
 }
 
-.announcement-dialog :deep(.v-card-text) {
-  padding: var(--card-padding-large) !important;
+.announcement-dialog :deep(> .v-card-text) {
+  padding: var(--card-padding-large);
 }
 
 .announcement-eyebrow {
@@ -204,13 +208,22 @@ function restoreFocus() {
   text-underline-offset: 2px;
 }
 
+.announcement-divider {
+  margin-inline: var(--card-padding-large);
+  width: auto;
+}
+
 .announcement-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--control-gap);
-  margin-top: var(--space-6);
+  padding: var(--space-3) var(--card-padding-large);
+}
+
+.announcement-primary-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--control-gap);
 }
 
 @media (max-width: 480px) {
@@ -219,9 +232,19 @@ function restoreFocus() {
     gap: 2px;
   }
 
-  .announcement-actions {
+  .announcement-actions,
+  .announcement-primary-actions {
     align-items: stretch;
     flex-direction: column;
+    width: 100%;
+  }
+
+  .announcement-primary-actions {
+    display: flex;
+  }
+
+  .announcement-actions :deep(.v-btn) {
+    width: 100%;
   }
 }
 </style>

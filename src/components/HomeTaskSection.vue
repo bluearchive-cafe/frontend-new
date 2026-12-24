@@ -121,9 +121,7 @@ import { homeTasks } from '../content/home-guides'
 
 @media (hover: hover) and (pointer: fine) {
   .task-card:hover {
-    border-color: var(--color-border-hover);
     box-shadow: var(--shadow-hover);
-    transform: translateY(-4px);
   }
 
   .task-card:hover h3 {

@@ -1,44 +1,46 @@
+// Material Design 2 色板:primary/primaryVariant 承担品牌主操作,
+// secondary 收敛到强调与状态辅助,避免多色抢占下载主行动。
 export const blueArchiveDarkTheme = {
   dark: true,
   colors: {
     background: '#121212',
-    surface: '#121212',
-    primary: '#29aeea',
-    primaryVariant: '#0077ad',
-    secondary: '#65d8c4',
-    secondaryVariant: '#2f9b8a',
-    accent: '#65d8c4',
-    error: '#ff8aa2',
-    'on-primary': '#001e2d',
-    'on-secondary': '#2b2100',
-    'on-surface': '#ffffff',
-    'on-background': '#ffffff',
-    'on-error': '#3a0013',
-    info: '#6bbdff',
-    success: '#78d6a3',
-    warning: '#ffd76a'
+    surface: '#1e1e1e',
+    primary: '#6bb8ff',
+    primaryVariant: '#2b7de9',
+    secondary: '#6dd5c5',
+    secondaryVariant: '#3ca393',
+    accent: '#6dd5c5',
+    error: '#ffb4ab',
+    'on-primary': '#001d36',
+    'on-secondary': '#00201b',
+    'on-surface': '#f1f3f5',
+    'on-background': '#f1f3f5',
+    'on-error': '#690005',
+    info: '#a8cbff',
+    success: '#7ee2a0',
+    warning: '#ffba6a'
   }
 }
 
-// 亮色主题使用品牌深色变体与生成色阶中的深色状态色，保证浅色表面上的文字对比。
+// 亮色主题以品牌深蓝 primary 与青绿 secondary 保证白底按钮与状态文本对比。
 export const blueArchiveLightTheme = {
   dark: false,
   colors: {
-    background: '#f6fbfd',
+    background: '#f7f9fc',
     surface: '#ffffff',
-    primary: '#0077ad',
-    primaryVariant: '#085cb7',
-    secondary: '#096235',
-    secondaryVariant: '#1b854f',
-    accent: '#096235',
-    error: '#a01320',
+    primary: '#0b57a4',
+    primaryVariant: '#003d7a',
+    secondary: '#006b5e',
+    secondaryVariant: '#004d43',
+    accent: '#006b5e',
+    error: '#b3261e',
     'on-primary': '#ffffff',
     'on-secondary': '#ffffff',
-    'on-surface': '#222435',
-    'on-background': '#222435',
+    'on-surface': '#1a1c1e',
+    'on-background': '#1a1c1e',
     'on-error': '#ffffff',
-    info: '#085cb7',
-    success: '#105b1b',
-    warning: '#6b2b00'
+    info: '#0b57a4',
+    success: '#146c2e',
+    warning: '#7d3a00'
   }
 }

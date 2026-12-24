@@ -61,7 +61,16 @@ let imageZoom: Zoom | null = null
 
 const article = computed(() => findNewsArticle(route.params.slug))
 const articleSlug = computed(() => article.value?.slug)
-const articleHtml = computed(() => article.value?.html ?? '')
+// 页面标题已是唯一的 h1,正文渲染产物的标题整体下调一级(h6 封顶),
+// 避免文章卡片 h1 与 Markdown 正文 h1 同级并存。
+function shiftHeadingLevels(html: string) {
+  return html.replace(/<(\/?)h([1-6])(\s[^>]*)?>/gi, (_match, closing: string, level: string, attrs = '') => {
+    const shifted = Math.min(Number(level) + 1, 6)
+    return `<${closing}h${shifted}${attrs}>`
+  })
+}
+
+const articleHtml = computed(() => shiftHeadingLevels(article.value?.html ?? ''))
 
 function setupImageZoom() {
   imageZoom?.detach()

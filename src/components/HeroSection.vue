@@ -25,7 +25,7 @@
           <v-btn color="primary" theme="dark" to="/download" prepend-icon="$download">
             下载客户端
           </v-btn>
-          <v-btn class="tutorial-link" theme="dark" variant="text" :href="tutorialUrl" rel="noopener noreferrer" append-icon="$arrowRight">
+          <v-btn class="tutorial-link" theme="dark" variant="outlined" color="primary" :href="tutorialUrl" rel="noopener noreferrer" append-icon="$arrowRight">
             查看教程
           </v-btn>
         </div>
@@ -62,9 +62,10 @@ const currentHeroImage = ref(getRandomHeroImage())
 
 <style scoped>
 .hero {
-  --color-text: #fff;
-  --color-text-muted: rgba(229, 241, 255, 0.82);
-  --color-primary: #29aeea;
+  /* Hero 首屏图片与深色遮罩常驻,文案与描边次按钮锁定深色前景对比。 */
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.84);
+  --color-primary: #6bb8ff;
   --hero-background: var(--color-hero);
   --hero-background-deep: var(--color-hero-deep);
   --hero-min-height: 460px;
@@ -152,11 +153,8 @@ const currentHeroImage = ref(getRandomHeroImage())
 }
 
 .tutorial-link {
-  color: var(--color-text);
-}
-
-.hero-actions :deep(.v-btn) {
-  transition: box-shadow var(--md2-duration-shorter) var(--md2-easing-standard), transform var(--md2-duration-shorter) var(--md2-easing-standard);
+  background-color: rgba(18, 24, 32, 0.36);
+  border-color: rgba(255, 255, 255, 0.56);
 }
 
 @media (max-width: 720px) {
@@ -231,12 +229,6 @@ const currentHeroImage = ref(getRandomHeroImage())
 
   .hero-actions :deep(.v-btn) {
     width: 100%;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-actions :deep(.v-btn:hover) {
-    transform: translateY(-2px);
   }
 }
 
