@@ -161,8 +161,8 @@ h1 {
 }
 
 .markdown-body {
-  --markdown-border: rgba(139, 148, 158, 0.28);
-  --markdown-border-muted: rgba(139, 148, 158, 0.18);
+  --markdown-border: rgba(var(--v-theme-on-surface), 0.2);
+  --markdown-border-muted: rgba(var(--v-theme-on-surface), 0.16);
   --markdown-code-bg: var(--color-neutral-soft);
   /* 暗色主题 background 与 surface 同为 #121212,取 surface+text 混合的
      neutral-softer 才能在两套主题下都比页面底色更亮一档。 */
@@ -402,12 +402,12 @@ h1 {
 
 .markdown-body :deep(kbd) {
   border: 1px solid var(--markdown-border);
-  border-bottom-color: rgba(139, 148, 158, 0.42);
+  border-bottom-color: rgba(var(--v-theme-on-surface), 0.28);
   border-radius: 5px;
   padding: 3px 5px;
   background: var(--color-neutral-softer);
   color: var(--color-text);
-  box-shadow: inset 0 -1px 0 rgba(139, 148, 158, 0.24);
+  box-shadow: inset 0 -1px 0 rgba(var(--v-theme-on-surface), 0.2);
   font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 85%;
 }

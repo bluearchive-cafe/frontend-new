@@ -60,7 +60,7 @@ withDefaults(
 }
 
 .not-found-content {
-  padding: var(--space-8) !important;
+  padding: var(--space-8);
 }
 
 .status-code {

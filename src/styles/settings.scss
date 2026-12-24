@@ -3,15 +3,24 @@
 
 // vite-plugin-vuetify 把本文件注入到 Vuetify 样式编译的最前面,
 // 因此这里的 @use ... with 先于组件自身的 @use 执行,Sass 模块首次加载的配置生效。
-// 组件变量无法通过 vuetify/settings 的 with-block 配置(该模块不 forward 组件变量),
-// 必须直接配置各组件的 variables 模块。
-//
-// 使用相对 node_modules 路径是因为 vuetify 的 package.json exports
-// 未暴露 settings 与组件变量入口,bare specifier 在 Vite 下无法解析。
+// vuetify/settings 统一 forward 全局 settings 与各组件 variables,模块变量名互不冲突,
+// 所有 Sass 定制集中在同一个 with 块中完成。
 
 // Vuetify 4 原生只输出 elevation-0 到 elevation-5 五级阴影;
 // 这里映射为 M2 1/2/4/8/24dp 阴影阶梯,让 elevation prop 与 elevated 按钮原生生效。
-@use '../../node_modules/vuetify/lib/styles/settings' with (
+//
+// 设计说明汇总:
+// - MD2 按钮:14px/500。行高 1 + flex 居中替代官方 2.6 的行盒方案;
+//   中文按钮加字距会显得松散,刻意偏离官方 0.0893em;界面文案为中文,uppercase 无意义。
+// - MD2 列表:主文本 subtitle-1,辅助文本 body-2。
+//   行高变量保持 Vuetify 4 默认,避免改变列表行盒与密度指标。
+// - MD2 chip 标签:body-2。圆角钉回 4dp——Vuetify 4 默认 $chip-border-radius
+//   取 pill(9999px),偏离 M2 小组件 4dp 规格。
+// - MD2 提示标题:subtitle-2;正文 alert 默认不设 title,提前钉回 M2 排印刻度。
+// - MD2 卡片圆角:8px(按 ADR 0001 的视觉决策)。
+// - VDialog 单独取 $border-radius-root(默认 4px)并直接作用于弹窗卡片,
+//   此处同步为 8px,避免页面再写局部 border-radius 补丁。
+@use 'vuetify/settings' with (
   $body-font-family: ('Noto Sans', 'Noto Sans SC Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'HarmonyOS Sans SC', sans-serif),
   $shadow-key: (
     0: 0 0 0 rgba(0, 0, 0, 0),
@@ -28,56 +37,28 @@
     3: (),
     4: (),
     5: ()
-  )
-);
-
-// MD2 按钮:14px/500。行高 1 + flex 居中替代官方 2.6 的行盒方案;
-// 中文按钮加字距会显得松散,刻意偏离官方 0.0893em;界面文案为中文,uppercase 无意义。
-@use '../../node_modules/vuetify/lib/components/VBtn/variables' as vbtn with (
+  ),
   $button-font-size: map.get($typography, 'button', 'size'),
   $button-font-weight: map.get($typography, 'button', 'weight'),
   $button-height: 48px,
   $button-border-radius: 4px,
   $button-line-height: 1,
   $button-text-letter-spacing: 0,
-  $button-text-transform: none
-);
-
-// MD2 列表:主文本 subtitle-1,辅助文本 body-2。
-// 行高变量保持 Vuetify 4 默认,避免改变列表行盒与密度指标。
-@use '../../node_modules/vuetify/lib/components/VList/variables' as vlist with (
+  $button-text-transform: none,
   $list-item-title-font-size: map.get($typography, 'subtitle-1', 'size'),
   $list-item-title-font-weight: map.get($typography, 'subtitle-1', 'weight'),
   $list-item-title-letter-spacing: map.get($typography, 'subtitle-1', 'letter-spacing'),
   $list-item-subtitle-font-size: map.get($typography, 'body-2', 'size'),
   $list-item-subtitle-font-weight: map.get($typography, 'body-2', 'weight'),
   $list-item-subtitle-letter-spacing: map.get($typography, 'body-2', 'letter-spacing'),
-  $list-item-subtitle-line-height: map.get($typography, 'body-2', 'line-height')
-);
-
-// MD2 chip 标签:body-2。圆角钉回 4dp——Vuetify 4 默认 $chip-border-radius
-// 取 pill(9999px),偏离 M2 小组件 4dp 规格。
-@use '../../node_modules/vuetify/lib/components/VChip/variables' as vchip with (
+  $list-item-subtitle-line-height: map.get($typography, 'body-2', 'line-height'),
   $chip-font-size: map.get($typography, 'body-2', 'size'),
   $chip-font-weight: map.get($typography, 'body-2', 'weight'),
-  $chip-border-radius: 4px
-);
-
-// MD2 提示标题:subtitle-2;正文 alert 默认不设 title,提前钉回 M2 排印刻度。
-@use '../../node_modules/vuetify/lib/components/VAlert/variables' as valert with (
+  $chip-border-radius: 4px,
   $alert-title-font-size: map.get($typography, 'subtitle-2', 'size'),
   $alert-title-font-weight: map.get($typography, 'subtitle-2', 'weight'),
   $alert-title-letter-spacing: map.get($typography, 'subtitle-2', 'letter-spacing'),
-  $alert-title-line-height: map.get($typography, 'subtitle-2', 'line-height')
-);
-
-// MD2 卡片圆角:8px(按 ADR 0001 的视觉决策)。
-@use '../../node_modules/vuetify/lib/components/VCard/variables' as vcard with (
-  $card-border-radius: 8px
-);
-
-// VDialog 单独取 $border-radius-root(默认 4px)并直接作用于弹窗卡片,
-// 此处同步为 8px,避免页面再写局部 border-radius 补丁。
-@use '../../node_modules/vuetify/lib/components/VDialog/variables' as vdialog with (
+  $alert-title-line-height: map.get($typography, 'subtitle-2', 'line-height'),
+  $card-border-radius: 8px,
   $dialog-border-radius: 8px
 );

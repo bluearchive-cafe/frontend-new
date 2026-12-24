@@ -55,7 +55,6 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 import type { SiteAnnouncement } from '../content/announcements'
 import type { AnnouncementActionTarget } from '../utils/analytics'
-import { readCssPixelToken } from '../utils/css-tokens'
 
 defineProps<{
   announcement: SiteAnnouncement
@@ -69,13 +68,12 @@ const emit = defineEmits<{
 const contentRef = ref<HTMLElement | null>(null)
 const bannerHeight = ref(0)
 let resizeObserver: ResizeObserver | undefined
-let baseAnchorOffset: number | null = null
 
 // VSystemBar 的高度参与 Vuetify 布局计算:AppBar 与 v-main 的顶部偏移
 // 都取它的实测高度,因此文案换行或断点变化后无需另外同步常量。
-// 锚点偏移也要加上横幅高度,否则跳转目标会藏在固定的横幅与 AppBar 下方。
+// 锚点偏移通过独立的 --announcement-banner-height 叠加横幅高度,
+// 不直接改写 --anchor-offset,卸载时移除该变量即可还原。
 onMounted(() => {
-  baseAnchorOffset = readAnchorOffset()
   measure()
 
   if (typeof ResizeObserver === 'undefined') {
@@ -90,28 +88,13 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
-
-  if (baseAnchorOffset !== null) {
-    document.documentElement.style.setProperty('--anchor-offset', `${baseAnchorOffset}px`)
-  }
+  document.documentElement.style.removeProperty('--announcement-banner-height')
 })
 
 function measure() {
   const height = Math.ceil(contentRef.value?.offsetHeight ?? 0)
   bannerHeight.value = height
-
-  if (baseAnchorOffset !== null) {
-    document.documentElement.style.setProperty('--anchor-offset', `${baseAnchorOffset + height}px`)
-  }
-}
-
-function readAnchorOffset() {
-  try {
-    return readCssPixelToken('--anchor-offset')
-  } catch {
-    // 测试或样式尚未加载时保持全局 token 不变。
-    return null
-  }
+  document.documentElement.style.setProperty('--announcement-banner-height', `${height}px`)
 }
 </script>
 

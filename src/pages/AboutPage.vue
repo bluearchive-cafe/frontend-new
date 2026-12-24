@@ -105,7 +105,7 @@
 
     <v-dialog id="sponsor-dialog" v-model="isSponsorQrOpen" max-width="420" scrim="#000" opacity="0.46" aria-labelledby="sponsor-dialog-title" @after-leave="restoreSponsorFocus">
       <v-card class="sponsor-dialog">
-        <v-card-text>
+        <v-card-text class="sponsor-dialog-body">
           <div class="sponsor-dialog-heading">
             <div>
               <h2 id="sponsor-dialog-title">微信赞赏码</h2>
@@ -306,8 +306,8 @@ function restoreSponsorFocus() {
   background-color: var(--md2-surface);
 }
 
-.sponsor-dialog :deep(.v-card-text) {
-  padding: var(--card-padding) !important;
+.sponsor-dialog-body {
+  padding: var(--card-padding);
 }
 
 .sponsor-dialog-heading {

@@ -34,7 +34,7 @@
           elevation="1"
           :to="`/news/${article.slug}`"
         >
-          <v-card-text>
+          <v-card-text class="article-card-body">
             <div class="article-badges">
               <PinnedBadge v-if="article.pinned" />
               <DraftBadge v-if="article.draft" />
@@ -168,7 +168,7 @@ const emptyDescription = computed(() =>
   animation-delay: 240ms;
 }
 
-.article-card :deep(.v-card-text) {
+.article-card-body {
   display: flex;
   flex-direction: column;
   padding: var(--card-padding);
@@ -225,7 +225,7 @@ const emptyDescription = computed(() =>
 }
 
 .empty-content {
-  padding: clamp(22px, 4vw, 34px) !important;
+  padding: clamp(22px, 4vw, 34px);
 }
 
 .empty-content h2 {

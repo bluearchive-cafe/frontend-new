@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { findNewsArticle } from './content/news'
 import { routeNames, staticRoutes } from './shared/site-routes.mjs'
 import { trackNotFound } from './utils/analytics'
-import { readCssPixelToken } from './utils/css-tokens'
+import { readCssPixelToken, readCssPixelTokenOr } from './utils/css-tokens'
 import { applyRouteSeo } from './utils/seo'
 
 const routeComponents = {
@@ -33,10 +33,11 @@ const publicRoutes = staticRoutes.map((route) => {
   }
 })
 
-// 锚点偏移与 global.css 的 --anchor-offset 单一来源:固定应用栏高度 +
-// 16px 呼吸间距,由样式表 token 驱动;顶部横幅存在时由横幅组件把自身高度叠加进该 token。
+// 锚点偏移 = global.css 的 --anchor-offset(固定应用栏高度 + 16px 呼吸间距)
+// + --announcement-banner-height(顶部横幅实测高度,缺省回退 0)。
+// --anchor-offset 始终保持纯 px 值,不被横幅组件改写。
 function readAnchorOffset() {
-  return readCssPixelToken('--anchor-offset')
+  return readCssPixelToken('--anchor-offset') + readCssPixelTokenOr('--announcement-banner-height', 0)
 }
 
 const router = createRouter({

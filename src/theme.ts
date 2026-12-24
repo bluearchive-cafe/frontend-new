@@ -1,14 +1,14 @@
-// Material Design 2 色板:primary/primaryVariant 承担品牌主操作,
-// secondary 收敛到强调与状态辅助,避免多色抢占下载主行动。
+// Material Design 2 色板:primary 承担品牌主操作,secondary 与自定义 accent
+// 收敛到强调与状态辅助,避免多色抢占下载主行动。
+// 主题键名 dark/light 与 main.ts 的 defaultTheme: 'system' 配合,
+// 由 Vuetify 根据系统 prefers-color-scheme 自动选用。
 export const blueArchiveDarkTheme = {
   dark: true,
   colors: {
     background: '#121212',
     surface: '#1e1e1e',
     primary: '#6bb8ff',
-    primaryVariant: '#2b7de9',
     secondary: '#6dd5c5',
-    secondaryVariant: '#3ca393',
     accent: '#6dd5c5',
     error: '#ffb4ab',
     'on-primary': '#001d36',
@@ -17,8 +17,11 @@ export const blueArchiveDarkTheme = {
     'on-background': '#f1f3f5',
     'on-error': '#690005',
     info: '#a8cbff',
+    'on-info': '#001d36',
     success: '#7ee2a0',
-    warning: '#ffba6a'
+    'on-success': '#00210b',
+    warning: '#ffba6a',
+    'on-warning': '#2b1700'
   }
 }
 
@@ -29,9 +32,7 @@ export const blueArchiveLightTheme = {
     background: '#f7f9fc',
     surface: '#ffffff',
     primary: '#0b57a4',
-    primaryVariant: '#003d7a',
     secondary: '#006b5e',
-    secondaryVariant: '#004d43',
     accent: '#006b5e',
     error: '#b3261e',
     'on-primary': '#ffffff',
@@ -40,7 +41,10 @@ export const blueArchiveLightTheme = {
     'on-background': '#1a1c1e',
     'on-error': '#ffffff',
     info: '#0b57a4',
+    'on-info': '#ffffff',
     success: '#146c2e',
-    warning: '#7d3a00'
+    'on-success': '#ffffff',
+    warning: '#7d3a00',
+    'on-warning': '#ffffff'
   }
 }

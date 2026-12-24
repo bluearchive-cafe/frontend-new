@@ -1,5 +1,6 @@
-// www → apex 跳转放在模块体第一条语句。ES Module 会先求值下面的 import，
-// 所以它的真实语义是"应用代码一行都还没跑"，而不是"依赖加载之前"。
+// www → apex 跳转放在模块体第一条语句。ES Module 的静态 import 依赖模块总是
+// 先于模块体求值（CSS 与依赖模块仍会先加载执行）；此处仅保证模块体里尽早触发跳转，
+// 并在跳转已发起时跳过下方的应用创建与挂载。
 const redirectingToApex = shouldRedirectToApex(window.location.hostname)
 
 if (redirectingToApex) {
@@ -24,6 +25,7 @@ import {
   mdiApple,
   mdiAppleIos,
   mdiArrowLeft,
+  mdiArrowLeftRight,
   mdiArrowRight,
   mdiBookOpenOutline,
   mdiCalendarClockOutline,
@@ -76,6 +78,7 @@ const vuetifyOptions: VuetifyOptions = {
       apple: mdiApple,
       appleIos: mdiAppleIos,
       arrowLeft: mdiArrowLeft,
+      arrowLeftRight: mdiArrowLeftRight,
       arrowRight: mdiArrowRight,
       bookOpenOutline: mdiBookOpenOutline,
       calendarClockOutline: mdiCalendarClockOutline,

@@ -12,7 +12,6 @@ it('uses an accessible dark foreground for primary controls', () => {
 
   expect(theme.computedThemes.value.blueArchiveDark.colors['on-primary']).toBe('#001d36')
   expect(theme.computedThemes.value.blueArchiveDark.colors.secondary).toBe('#6dd5c5')
-  expect(theme.computedThemes.value.blueArchiveDark.colors.secondaryVariant).toBe('#3ca393')
   expect(theme.computedThemes.value.blueArchiveDark.colors.accent).toBe('#6dd5c5')
 })
 
@@ -27,6 +26,14 @@ describe.each([
     expect(contrast(colors['on-secondary'], colors.secondary)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(colors['on-surface'], colors.surface)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(colors['on-background'], colors.background)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('keeps on-info, on-success and on-warning readable on solid fills', () => {
+    const colors = theme.colors
+
+    for (const role of ['info', 'success', 'warning'] as const) {
+      expect(contrast(colors[`on-${role}`], colors[role]), role).toBeGreaterThanOrEqual(4.5)
+    }
   })
 
   it('keeps status text readable on its tinted surface', () => {

@@ -1,5 +1,5 @@
 <template>
-  <v-app-bar class="app-header" color="surface" elevation="4" :height="appBarHeight">
+  <v-app-bar class="app-header" color="surface" elevation="3" :height="appBarHeight">
     <v-app-bar-nav-icon
       ref="menuTrigger"
       class="mobile-menu"
@@ -60,12 +60,12 @@
     id="app-drawer"
     v-model="drawer"
     temporary
-    :mobile-breakpoint="961"
+    :mobile-breakpoint="drawerMobileBreakpoint"
     color="surface"
     scrim
     retain-focus
   >
-    <v-list>
+    <v-list ref="drawerListRef">
       <v-list-item
         v-for="item in navItems"
         :key="item.label"
@@ -92,8 +92,12 @@ import { siteName, siteTitle, staticRoutes } from '../shared/site-routes.mjs'
 import { readCssPixelToken } from '../utils/css-tokens'
 import { useToolbarLoader } from '../utils/toolbar-loader'
 
+const drawerMobileBreakpoint = 961
+const drawerDesktopMinWidth = drawerMobileBreakpoint
+
 const drawer = ref(false)
 const menuTrigger = ref<{ $el?: HTMLElement } | null>(null)
+const drawerListRef = ref<{ $el?: HTMLElement } | null>(null)
 const route = useRoute()
 const { isToolbarLoading } = useToolbarLoader()
 const appBarHeight = readCssPixelToken('--app-bar-height')
@@ -106,8 +110,10 @@ watch(drawer, (open) => {
   if (open) {
     closeByRouteChange = false
     void nextTick(() => {
-      document.getElementById('app-drawer')
-        ?.querySelector<HTMLElement>('.v-list-item--active')?.focus()
+      const listElement = drawerListRef.value?.$el ?? drawerListRef.value
+      if (listElement instanceof HTMLElement) {
+        listElement.querySelector<HTMLElement>('.v-list-item--active')?.focus()
+      }
     })
   } else if (!closeByRouteChange) {
     void nextTick(() => menuTrigger.value?.$el?.focus())
@@ -158,10 +164,10 @@ function handleGlobalKeydown(event: KeyboardEvent) {
   }
 }
 
-// 常量 temporary 下 Vuetify 的 isTemporary 不随 resize 变化,跨过 960px 时需主动收起抽屉,
+// 常量 temporary 下 Vuetify 的 isTemporary 不随 resize 变化,进入桌面宽度时需主动收起抽屉,
 // 避免桌面端残留被隐藏的临时抽屉与遮罩。
 function handleResize() {
-  if (window.innerWidth > 960 && drawer.value) {
+  if (window.innerWidth >= drawerDesktopMinWidth && drawer.value) {
     closeDrawer()
   }
 }
@@ -181,7 +187,6 @@ onBeforeUnmount(() => {
 .app-header.v-app-bar.v-toolbar {
   border-bottom: 0;
   background-color: rgba(var(--v-theme-surface), 0.82) !important;
-  box-shadow: var(--md2-elevation-app-bar);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -207,6 +212,8 @@ onBeforeUnmount(() => {
   max-width: max-content;
 }
 
+/* v-slide-group 的 __container(overflow-x: auto)与 __content 高度由内部 flex 链决定,
+   仅设根节点高度无法把 tab 撑满应用栏高度,因此保留对中间两层的拉伸穿透。 */
 .desktop-tabs :deep(.v-slide-group),
 .desktop-tabs :deep(.v-slide-group__container),
 .desktop-tabs :deep(.v-slide-group__content) {

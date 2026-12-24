@@ -31,6 +31,7 @@ afterEach(async () => {
   applyRouteSeoMock.mockReset()
   trackNotFoundMock.mockReset()
   document.documentElement.style.removeProperty('--anchor-offset')
+  document.documentElement.style.removeProperty('--announcement-banner-height')
   vi.unstubAllGlobals()
 })
 
@@ -73,6 +74,15 @@ describe('router', () => {
 
       const overridden = router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), null)
       expect(overridden).toEqual({ el: '#news', behavior: 'smooth', top: 88 })
+    })
+
+    it('adds --announcement-banner-height when the banner is present', () => {
+      document.documentElement.style.setProperty('--announcement-banner-height', '68px')
+
+      const result = router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), null)
+
+      expect(result).toEqual({ el: '#news', behavior: 'smooth', top: 140 })
+      expect(document.documentElement.style.getPropertyValue('--anchor-offset')).toBe('72px')
     })
 
     it('restores savedPosition ahead of hash and top fallback', () => {

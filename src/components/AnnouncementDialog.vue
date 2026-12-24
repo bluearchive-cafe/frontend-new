@@ -11,7 +11,7 @@
     @after-leave="restoreFocus"
   >
     <v-card class="announcement-dialog">
-      <v-card-text>
+      <v-card-text class="announcement-dialog-body">
         <p class="announcement-eyebrow">{{ announcement.eyebrow }}</p>
         <h2 id="announcement-dialog-title">{{ announcement.title }}</h2>
         <p id="announcement-dialog-lead" class="announcement-lead">
@@ -143,7 +143,7 @@ function restoreFocus() {
   background-color: var(--color-surface);
 }
 
-.announcement-dialog :deep(> .v-card-text) {
+.announcement-dialog-body {
   padding: var(--card-padding-large);
 }
 

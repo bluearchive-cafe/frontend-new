@@ -352,7 +352,7 @@ function stopToolbarLoading() {
 .status-overview-body {
   display: grid;
   gap: var(--space-6);
-  padding: var(--card-padding-large) !important;
+  padding: var(--card-padding-large);
 }
 
 .status-overview-title {

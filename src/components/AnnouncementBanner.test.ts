@@ -14,6 +14,7 @@ afterEach(() => {
     container.remove()
   })
   document.documentElement.style.removeProperty('--anchor-offset')
+  document.documentElement.style.removeProperty('--announcement-banner-height')
 })
 
 // 只验证模板接线:文案、外链和事件;布局高度由 Vuetify 的 VSystemBar 负责。
@@ -69,7 +70,7 @@ describe('AnnouncementBanner wiring', () => {
     expect(events).toContain('dismiss')
   })
 
-  it('adds the measured banner height to the anchor offset', () => {
+  it('publishes the measured banner height without mutating --anchor-offset', () => {
     document.documentElement.style.setProperty('--anchor-offset', '72px')
     const originalOffsetHeight = Object.getOwnPropertyDescriptor(
       HTMLElement.prototype,
@@ -85,7 +86,8 @@ describe('AnnouncementBanner wiring', () => {
     try {
       mountBanner()
 
-      expect(document.documentElement.style.getPropertyValue('--anchor-offset')).toBe('140px')
+      expect(document.documentElement.style.getPropertyValue('--anchor-offset')).toBe('72px')
+      expect(document.documentElement.style.getPropertyValue('--announcement-banner-height')).toBe('68px')
     } finally {
       if (originalOffsetHeight) {
         Object.defineProperty(HTMLElement.prototype, 'offsetHeight', originalOffsetHeight)

@@ -34,6 +34,7 @@
   --badge-height: 28px;
   --app-bar-height: 56px;
   --anchor-offset: 72px;
+  --announcement-banner-height: 0px;
   --page-min-height: 72vh;
   --ee-sticker-size: 160px;
   --ee-sticker-duration: 1250ms;
@@ -169,7 +170,7 @@ html {
 }
 
 [id] {
-  scroll-margin-top: var(--anchor-offset);
+  scroll-margin-top: calc(var(--anchor-offset) + var(--announcement-banner-height, 0px));
 }
 
 body {

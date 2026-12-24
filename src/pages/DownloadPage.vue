@@ -14,7 +14,7 @@
           :class="['platform-card', { 'platform-card--disabled': platform.disabled }]"
           elevation="1"
         >
-          <v-card-text>
+          <v-card-text class="platform-card-body">
             <div class="platform-head">
               <v-avatar
                 class="platform-icon"
@@ -162,7 +162,7 @@
 
     <v-dialog v-model="downloadDialog" max-width="520" scrollable scrim="#000" opacity="0.46" aria-labelledby="download-dialog-title" aria-describedby="download-dialog-variant-description" @after-leave="restoreDownloadFocus">
       <v-card class="download-dialog">
-        <v-card-text>
+        <v-card-text class="download-dialog-body">
           <div class="dialog-head">
             <p>安装前确认</p>
             <h2 id="download-dialog-title">{{ selectedDownloadTitle }}</h2>
@@ -336,7 +336,7 @@ function otherVariants(platform: PlatformLink) {
   animation-delay: 240ms;
 }
 
-.platform-card :deep(> .v-card-text) {
+.platform-card-body {
   display: flex;
   min-height: 100%;
   flex-direction: column;
@@ -449,7 +449,7 @@ function otherVariants(platform: PlatformLink) {
   background-color: var(--color-surface);
 }
 
-.download-dialog :deep(> .v-card-text) {
+.download-dialog-body {
   padding: var(--card-padding-large);
 }
 
@@ -575,7 +575,6 @@ function otherVariants(platform: PlatformLink) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .guide-strip,
   .platform-card {
     animation: none;
   }

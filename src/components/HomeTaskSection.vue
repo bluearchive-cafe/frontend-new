@@ -15,7 +15,7 @@
           :target="task.external ? '_blank' : undefined"
           :rel="task.external ? 'noopener noreferrer' : undefined"
         >
-          <v-card-text>
+          <v-card-text class="task-card-body">
             <div class="task-heading">
               <v-avatar class="task-icon" rounded="lg">
                 <v-icon :icon="task.icon" size="24" aria-hidden="true" />
@@ -70,11 +70,11 @@ import { homeTasks } from '../content/home-guides'
   transition: border-color var(--md2-duration-shorter) var(--md2-easing-standard), box-shadow var(--md2-duration-shorter) var(--md2-easing-standard), transform var(--md2-duration-shorter) var(--md2-easing-standard);
 }
 
-.task-card :deep(.v-card-text) {
+.task-card-body {
   display: flex;
   min-height: 100%;
   flex-direction: column;
-  padding: var(--card-padding) !important;
+  padding: var(--card-padding);
 }
 
 .task-heading {

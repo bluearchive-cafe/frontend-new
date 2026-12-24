@@ -28,7 +28,7 @@
             <span v-show="splitPosition < 100" class="version-label translated-label" aria-hidden="true">汉化版</span>
             <span v-show="splitPosition > 0 && splitPosition < 100" class="comparison-line" aria-hidden="true" />
             <span class="comparison-handle" aria-hidden="true">
-              <v-icon :icon="mdiArrowLeftRight" size="20" />
+              <v-icon icon="$arrowLeftRight" size="20" />
             </span>
             <input
               v-model.number="splitPosition"
@@ -78,7 +78,6 @@
 </template>
 
 <script setup lang="ts">
-import { mdiArrowLeftRight } from '@mdi/js'
 import { ref } from 'vue'
 
 import { localizationTaskId } from '../content/home-guides'

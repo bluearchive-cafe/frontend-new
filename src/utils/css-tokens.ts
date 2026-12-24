@@ -12,6 +12,14 @@ export function readCssPixelToken(property: CssCustomProperty) {
   return value
 }
 
+export function readCssPixelTokenOr(property: CssCustomProperty, fallback: number) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(property).trim()
+  const match = /^(\d+(?:\.\d+)?)px$/.exec(raw)
+  const value = match ? Number(match[1]) : Number.NaN
+
+  return Number.isFinite(value) ? value : fallback
+}
+
 export function readCssDurationToken(property: CssCustomProperty) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(property).trim()
   const match = /^(\d+(?:\.\d+)?)(ms|s)$/.exec(raw)
