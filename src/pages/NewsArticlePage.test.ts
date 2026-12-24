@@ -3,11 +3,13 @@
 import { createApp, type App, type Component, nextTick, reactive } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { findNewsArticleMock, mediumZoomMock, zoomDetachMock } = vi.hoisted(() => {
+const { findNewsArticleMock, mediumZoomMock, zoomAttachMock, zoomDetachMock } = vi.hoisted(() => {
+  const zoomAttachMock = vi.fn()
   const zoomDetachMock = vi.fn()
   return {
     findNewsArticleMock: vi.fn(),
-    mediumZoomMock: vi.fn<(images: NodeListOf<HTMLImageElement>) => { detach: () => void }>(() => ({ detach: zoomDetachMock })),
+    mediumZoomMock: vi.fn(() => ({ attach: zoomAttachMock, detach: zoomDetachMock })),
+    zoomAttachMock,
     zoomDetachMock
   }
 })
@@ -61,6 +63,7 @@ beforeEach(() => {
   routeState.params.slug = 'hello-world'
   findNewsArticleMock.mockReset()
   mediumZoomMock.mockClear()
+  zoomAttachMock.mockClear()
   zoomDetachMock.mockClear()
   findNewsArticleMock.mockImplementation((slug: string) => (slug === 'hello-world' ? articleFixture : undefined))
 })
@@ -105,14 +108,22 @@ describe('NewsArticlePage rendering', () => {
 })
 
 describe('NewsArticlePage image zoom', () => {
-  it('attaches medium-zoom to article images and detaches on unmount', async () => {
+  it('reuses one medium-zoom instance, reattaching images and detaching on unmount', async () => {
     const { app, container } = mountNewsArticlePage()
     await flushUpdates()
 
     expect(mediumZoomMock).toHaveBeenCalledOnce()
-    const zoomedImages = mediumZoomMock.mock.calls[0][0]
+    expect(zoomAttachMock).toHaveBeenCalledOnce()
+    const zoomedImages = zoomAttachMock.mock.calls[0][0] as NodeListOf<HTMLImageElement>
     expect(zoomedImages.length).toBe(1)
     expect(container.querySelector('.markdown-body img')).toBe(zoomedImages[0])
+
+    routeState.params.slug = 'second-article'
+    findNewsArticleMock.mockImplementation((slug: string) => (slug === 'second-article' ? secondFixture : undefined))
+    await flushUpdates()
+
+    expect(mediumZoomMock).toHaveBeenCalledOnce()
+    expect(zoomDetachMock).toHaveBeenCalled()
 
     app.unmount()
     expect(zoomDetachMock).toHaveBeenCalled()

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+import { findNewsArticle } from './content/news'
 import { routeNames, staticRoutes } from './shared/site-routes.mjs'
 import { trackNotFound } from './utils/analytics'
 import { readCssPixelToken } from './utils/css-tokens'
@@ -46,7 +47,11 @@ const router = createRouter({
     { path: '/news/:slug(.+)', name: routeNames.newsArticle, component: () => import('./pages/NewsArticlePage.vue') },
     { path: '/:pathMatch(.*)*', name: routeNames.notFound, component: () => import('./pages/NotFoundPage.vue') }
   ],
-  scrollBehavior(to) {
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+
     if (to.hash) {
       // Offset in-page anchors below the fixed app bar.
       return {
@@ -61,11 +66,17 @@ const router = createRouter({
   }
 })
 
-router.afterEach((to) => {
+router.afterEach((to, _from, failure) => {
+  if (failure) {
+    return
+  }
+
   // SEO tags follow the resolved route after each successful navigation.
   applyRouteSeo(to)
 
-  if (to.name === routeNames.notFound) {
+  const isMissingNewsArticle = to.name === routeNames.newsArticle && !findNewsArticle(to.params.slug)
+
+  if (to.name === routeNames.notFound || isMissingNewsArticle) {
     trackNotFound(to.path)
   }
 })

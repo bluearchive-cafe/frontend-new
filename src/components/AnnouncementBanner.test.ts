@@ -63,7 +63,7 @@ describe('AnnouncementBanner wiring', () => {
   it('emits dismiss from the labelled close button', async () => {
     const { container, events } = mountBanner()
 
-    container.querySelector<HTMLAnchorElement>('[aria-label="关闭账号迁移公告"]')?.click()
+    container.querySelector<HTMLAnchorElement>('.banner-close')?.click()
     await nextTick()
 
     expect(events).toContain('dismiss')

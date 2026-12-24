@@ -74,6 +74,13 @@ describe('router', () => {
       const overridden = router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), null)
       expect(overridden).toEqual({ el: '#news', behavior: 'smooth', top: 88 })
     })
+
+    it('restores savedPosition ahead of hash and top fallback', () => {
+      const savedPosition = { left: 0, top: 240 }
+
+      expect(router.options.scrollBehavior?.(resolved('/news/hello-world'), resolved('/'), savedPosition)).toBe(savedPosition)
+      expect(router.options.scrollBehavior?.(resolved('/news/hello-world#news'), resolved('/'), savedPosition)).toBe(savedPosition)
+    })
   })
 
   describe('afterEach wiring', () => {
@@ -92,6 +99,27 @@ describe('router', () => {
       expect(applyRouteSeoMock).toHaveBeenCalledOnce()
       expect(trackNotFoundMock).toHaveBeenCalledOnce()
       expect(trackNotFoundMock).toHaveBeenCalledWith('/missing-download')
+    })
+
+    it('tracks unmatched news slugs handled by NewsArticlePage as not found', async () => {
+      await router.push('/news/definitely-missing-article')
+
+      expect(applyRouteSeoMock).toHaveBeenCalledOnce()
+      expect(trackNotFoundMock).toHaveBeenCalledOnce()
+      expect(trackNotFoundMock).toHaveBeenCalledWith('/news/definitely-missing-article')
+    })
+
+    it('does not apply SEO or track 404 when navigation fails or is cancelled', async () => {
+      const removeGuard = router.beforeEach((to) => (to.path === '/cancelled-target' ? false : undefined))
+
+      try {
+        await router.push('/cancelled-target')
+      } finally {
+        removeGuard()
+      }
+
+      expect(applyRouteSeoMock).not.toHaveBeenCalled()
+      expect(trackNotFoundMock).not.toHaveBeenCalled()
     })
   })
 })

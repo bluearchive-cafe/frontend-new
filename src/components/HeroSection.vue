@@ -44,12 +44,15 @@ import { siteTagline } from '../shared/site-routes.mjs'
 const publicAssetBase = import.meta.env.BASE_URL
 const tutorialUrl = `${baseDocUrl}platform/`
 
-const heroImages = heroImageNames.map((name) => {
+const heroImages = heroImageNames.map(({ name, widths }) => {
   const basePath = `${publicAssetBase}assets/img/hero/optimized/${name}`
+  const defaultWidth = widths.reduce((closest, width) =>
+    Math.abs(width - 1440) < Math.abs(closest - 1440) ? width : closest
+  )
 
   return {
-    src: `${basePath}-1440.webp`,
-    srcset: `${basePath}-960.webp 960w, ${basePath}-1440.webp 1440w, ${basePath}-1920.webp 1920w`
+    src: `${basePath}-${defaultWidth}.webp`,
+    srcset: widths.map((width) => `${basePath}-${width}.webp ${width}w`).join(', ')
   }
 })
 

@@ -54,6 +54,16 @@ describe('createMarkdownRenderer', () => {
 
     expect(resolveAsset).toHaveBeenCalledWith('./image.png?width=2#preview')
     expect(html).toContain('src="/resolved/./image.png?width=2#preview"')
+    expect(html).toContain('loading="lazy"')
+    expect(html).toContain('decoding="async"')
+  })
+
+  it('adds lazy loading and async decoding to remote images', () => {
+    const { html } = render('![image](https://example.com/image.png)')
+
+    expect(html).toContain('src="https://example.com/image.png"')
+    expect(html).toContain('loading="lazy"')
+    expect(html).toContain('decoding="async"')
   })
 })
 

@@ -58,6 +58,9 @@ export function createMarkdownRenderer() {
       token.attrSet('src', env.resolveAsset(src))
     }
 
+    token.attrSet('loading', 'lazy')
+    token.attrSet('decoding', 'async')
+
     return defaultImageRenderer?.(tokens, index, options, env, self) ?? self.renderToken(tokens, index, options)
   }
 

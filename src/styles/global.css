@@ -51,7 +51,7 @@
   --color-info-border: rgba(var(--v-theme-info), 0.34);
   --color-accent: rgb(var(--v-theme-accent));
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, var(--md2-surface));
-  --color-accent-border: rgba(var(--v-theme-secondary), 0.34);
+  --color-accent-border: rgba(var(--v-theme-accent), 0.34);
   --color-success: rgb(var(--v-theme-success));
   --color-warning: rgb(var(--v-theme-warning));
   --color-warning-soft: color-mix(in srgb, var(--color-warning) 12%, var(--md2-surface));

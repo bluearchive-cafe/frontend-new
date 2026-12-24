@@ -41,7 +41,7 @@
         class="banner-close"
         icon
         variant="text"
-        aria-label="关闭账号迁移公告"
+        :aria-label="`关闭公告：${announcement.title}`"
         @click="emit('dismiss')"
       >
         <v-icon icon="$close" aria-hidden="true" />

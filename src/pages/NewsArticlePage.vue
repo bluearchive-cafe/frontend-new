@@ -74,19 +74,14 @@ const articleHtml = computed(() => shiftHeadingLevels(article.value?.html ?? '')
 
 function setupImageZoom() {
   imageZoom?.detach()
-  imageZoom = null
 
   const images = markdownBodyRef.value?.querySelectorAll<HTMLImageElement>('img')
 
-  if (!images?.length) {
+  if (!images?.length || !imageZoom) {
     return
   }
 
-  imageZoom = mediumZoom(images, {
-    background: 'rgba(13, 17, 23, 0.92)',
-    margin: 24,
-    scrollOffset: 40
-  })
+  imageZoom.attach(images)
 }
 
 async function refreshImageZoom() {
@@ -95,6 +90,12 @@ async function refreshImageZoom() {
 }
 
 onMounted(() => {
+  // 只创建一个实例:medium-zoom 每次工厂调用都会注册全局监听,且 detach 不会移除监听。
+  imageZoom = mediumZoom({
+    background: 'rgba(13, 17, 23, 0.92)',
+    margin: 24,
+    scrollOffset: 40
+  })
   void refreshImageZoom()
 })
 
@@ -108,6 +109,7 @@ watch(
 
 onBeforeUnmount(() => {
   imageZoom?.detach()
+  imageZoom = null
 })
 </script>
 
@@ -184,14 +186,13 @@ h1 {
   margin: 0 0 var(--space-4);
 }
 
-.markdown-body :deep(h1) {
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--markdown-border-muted);
-  margin: var(--space-8) 0 var(--space-4);
+.markdown-body :deep(h5),
+.markdown-body :deep(h6) {
+  margin: var(--space-4) 0;
   color: var(--color-text);
-  font-size: 2em;
-  font-weight: var(--font-weight-heading);
-  line-height: 1.25;
+  font-size: 0.875em;
+  font-weight: var(--font-weight-subheading);
+  line-height: 1.4;
 }
 
 .markdown-body :deep(h2) {
