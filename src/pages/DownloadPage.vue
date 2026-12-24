@@ -365,6 +365,7 @@ function otherVariants(platform: PlatformLink) {
 }
 
 .platform-description {
+  flex: 1;
   margin: var(--space-5) 0 0;
   color: var(--color-text-muted);
   font-size: var(--md2-type-body2);
