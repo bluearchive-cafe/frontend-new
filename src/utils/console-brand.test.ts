@@ -48,18 +48,21 @@ describe('formatLocalBuildTime', () => {
 })
 
 describe('printConsoleBrand', () => {
-  it('prints four lines whose format specifiers match their arguments', () => {
+  it('prints five lines whose format specifiers match their arguments', () => {
     const info = vi.spyOn(console, 'info').mockImplementation(() => undefined)
 
     printConsoleBrand()
 
     const calls = info.mock.calls as [string, ...unknown[]][]
-    expect(calls).toHaveLength(4)
+    expect(calls).toHaveLength(5)
 
     for (const [format, ...args] of calls) {
       expect((format.match(/%[a-z]/g) ?? []).length).toBe(args.length)
     }
 
     expect(calls[1].join(' ')).toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}/)
+    expect(calls[3].join(' ')).toContain(
+      'roundRekt (https://github.com/roundRekt), KFACBT (https://github.com/gytxtx)'
+    )
   })
 })

@@ -27,7 +27,8 @@ export default defineConfig({
       name: 'BlueArchive.Cafe',
       buildTime: new Date().toISOString(),
       commitSha,
-      developer: 'BlueArchive.Cafe Team, KFACBT, Sensei'
+      developer: 'roundRekt (https://github.com/roundRekt), KFACBT (https://github.com/gytxtx)',
+      thanks: '各位老师'
     })
   },
   build: {

@@ -27,7 +27,8 @@ export function formatLocalBuildTime(iso: string): string {
 export function printConsoleBrand() {
   // 控制台配色就地声明,不做主题化:标题用主题主色,环境徽标用主题语义色
   // success/warning;构建/提交/署名徽标取自 Material 2 调色板(blue-200
-  // #90caf9、blue-700 #1976d2、blue-grey-500 #607d8b);标签底 #555 与标语
+  // #90caf9、blue-700 #1976d2、blue-grey-500 #607d8b、deep-purple-400
+  // #7e57c2);标签底 #555 与标语
   // #8bd8ff 是控制台专属色,调色板与主题中都没有等值项。不写进 theme.ts:
   // 那里只承载 Vuetify 主题 token,未知键会生成多余的 CSS 变量。
   const primary = blueArchiveDarkTheme.colors.primary
@@ -37,6 +38,7 @@ export function printConsoleBrand() {
   const badgeBuild = `${badgeBase} background: #90caf9; color: #102a43;`
   const badgeCommit = `${badgeBase} background: #1976d2; color: #fff;`
   const badgeDeveloper = `${badgeBase} background: #607d8b; color: #fff;`
+  const badgeThanks = `${badgeBase} background: #7e57c2; color: #fff;`
   // 生产构建标绿、开发服务器标琥珀色,排查时一眼分清线上部署与本地工作区。
   const isProduction = import.meta.env.PROD
   const badgeEnvironment = `${badgeBase} background: ${
@@ -61,4 +63,5 @@ export function printConsoleBrand() {
   )
   console.info('%cenv%c%s', badgeLabel, badgeEnvironment, ` ${isProduction ? 'production' : 'development'} `)
   console.info('%cdeveloper%c%s', badgeLabel, badgeDeveloper, ` ${__APP_INFO__.developer} `)
+  console.info('%cthanks%c%s', badgeLabel, badgeThanks, ` ${__APP_INFO__.thanks} `)
 }

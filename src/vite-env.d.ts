@@ -12,4 +12,5 @@ declare const __APP_INFO__: {
   buildTime: string
   commitSha: string
   developer: string
+  thanks: string
 }
