@@ -25,7 +25,7 @@ describe('AnnouncementDialog wiring', () => {
       .toBe('日服《蔚蓝档案》发行商将变更为 NEXON')
     expect(container.querySelector('.announcement-lead')?.textContent)
       .toContain('2027 年 1 月起')
-    expect(container.querySelectorAll('.announcement-dates li')).toHaveLength(3)
+    expect(container.querySelectorAll('.announcement-dates li')).toHaveLength(4)
     expect(container.querySelector('.announcement-warning')?.textContent)
       .toContain('游客账号无法迁移')
     expect(container.querySelector('.announcement-note')?.textContent)

@@ -27,7 +27,7 @@ describe('AnnouncementBanner wiring', () => {
     expect(container.querySelector('#announcement-banner-title')?.textContent)
       .toBe('日服《蔚蓝档案》发行商将变更为 NEXON')
     expect(container.querySelector('.banner-summary')?.textContent)
-      .toBe('请在 2027 年 1 月中旬维护前完成「账号迁移申请」。')
+      .toBe('请在 2027 年 1 月 20 日维护前完成「账号迁移申请」。')
   })
 
   it('opens the migration page in a new tab with a safe rel', () => {
