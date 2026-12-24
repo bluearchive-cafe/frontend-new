@@ -38,8 +38,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              name: 'vuetify',
-              test: /node_modules[\\/](?:vuetify|vue|vue-router)[\\/]/
+              name: 'framework',
+              test: /node_modules[\\/](?:@vue|vuetify|vue|vue-router)[\\/]/
             }
           ]
         }

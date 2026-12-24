@@ -17,14 +17,7 @@ import { parseBooleanFlag, parseFrontmatterRaw } from './frontmatter.mjs'
  * @property {string} [entriesFile]
  * @property {boolean} [includeDrafts]
  *
- * @typedef {object} NewsEntry
- * @property {string} slug
- * @property {string} title
- * @property {string} author
- * @property {string} publishedAt
- * @property {string} publishedAtDateTime
- * @property {string} category
- * @property {string} summary
+ * @typedef {Omit<NewsArticle, 'html'>} NewsEntry
  *
  * @typedef {object} NewsAsset
  * @property {string} filePath
@@ -123,8 +116,12 @@ export function projectNewsEntries(articles) {
     author: article.author,
     publishedAt: article.publishedAt,
     publishedAtDateTime: article.publishedAtDateTime,
+    publishedAtTimestamp: article.publishedAtTimestamp,
     category: article.category,
-    summary: article.summary
+    summary: article.summary,
+    pinned: article.pinned,
+    draft: article.draft,
+    wordCount: article.wordCount
   }))
 }
 

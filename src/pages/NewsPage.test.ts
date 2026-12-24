@@ -37,11 +37,11 @@ const newsState = vi.hoisted(() => ({
   categories: ['公告', '更新']
 }))
 
-vi.mock('../content/news', () => ({
+vi.mock('../content/news-meta', () => ({
   articleCardCtaLabel: '阅读全文',
   newsEmptyState: { title: '暂无新闻', description: '当前还没有已发布的新闻内容，后续公告会在这里展示。' },
-  newsArticles: newsState.articles,
-  newsCategories: newsState.categories
+  newsMetaArticles: newsState.articles,
+  newsMetaCategories: newsState.categories
 }))
 
 import NewsPage from './NewsPage.vue'

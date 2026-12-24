@@ -1,6 +1,6 @@
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 
-import { findNewsArticle } from '../content/news'
+import { findNewsMetaArticle } from '../content/news-meta'
 import { applySeoToDocument, buildArticleSeo, buildRouteUrl, resolveRouteSeo } from '../shared/seo.mjs'
 import {
   defaultDescription,
@@ -15,14 +15,14 @@ import {
 export function applyRouteSeo(route: RouteLocationNormalizedLoaded) {
   const seo = getRouteSeo(route)
   const url = buildRouteUrl(route.path)
-  const article = route.name === routeNames.newsArticle ? findNewsArticle(route.params.slug) : undefined
+  const article = route.name === routeNames.newsArticle ? findNewsMetaArticle(route.params.slug) : undefined
 
   applySeoToDocument(document, seo, { url, article })
 }
 
 function getRouteSeo(route: RouteLocationNormalizedLoaded) {
   if (route.name === routeNames.newsArticle) {
-    const article = findNewsArticle(route.params.slug)
+    const article = findNewsMetaArticle(route.params.slug)
 
     if (!article) {
       return resolveRouteSeo(notFoundSeo)

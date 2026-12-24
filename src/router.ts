@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import { findNewsArticle } from './content/news'
+import { findNewsMetaArticle } from './content/news-meta'
 import { routeNames, staticRoutes } from './shared/site-routes.mjs'
 import { trackNotFound } from './utils/analytics'
 import { readCssPixelToken, readCssPixelTokenOr } from './utils/css-tokens'
@@ -75,7 +75,7 @@ router.afterEach((to, _from, failure) => {
   // SEO tags follow the resolved route after each successful navigation.
   applyRouteSeo(to)
 
-  const isMissingNewsArticle = to.name === routeNames.newsArticle && !findNewsArticle(to.params.slug)
+  const isMissingNewsArticle = to.name === routeNames.newsArticle && !findNewsMetaArticle(to.params.slug)
 
   if (to.name === routeNames.notFound || isMissingNewsArticle) {
     trackNotFound(to.path)

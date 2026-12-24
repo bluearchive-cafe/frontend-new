@@ -13,8 +13,8 @@ const article = {
   slug: 'known-article'
 }
 
-vi.mock('../content/news', () => ({
-  findNewsArticle: vi.fn((slug: string) => (slug === 'known-article' ? article : undefined))
+vi.mock('../content/news-meta', () => ({
+  findNewsMetaArticle: vi.fn((slug: string) => (slug === 'known-article' ? article : undefined))
 }))
 
 const { applyRouteSeo } = await import('./seo')

@@ -172,8 +172,12 @@ describe('generateNewsModule', () => {
         author: 'Test author',
         publishedAt: '2026-01-02 03:04',
         publishedAtDateTime: '2026-01-02T03:04',
+        publishedAtTimestamp: Date.parse('2026-01-02T03:04'),
         category: 'Test',
-        summary: 'Test summary'
+        summary: 'Test summary',
+        pinned: false,
+        draft: false,
+        wordCount: production.articles[0].wordCount
       }
     ])
 

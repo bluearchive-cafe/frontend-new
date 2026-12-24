@@ -63,7 +63,7 @@
         <v-card-text class="empty-content">
           <h2>{{ emptyTitle }}</h2>
           <p>{{ emptyDescription }}</p>
-          <v-btn v-if="newsArticles.length" color="primary" @click="selectedCategory = allCategoryLabel">
+          <v-btn v-if="newsMetaArticles.length" color="primary" @click="selectedCategory = allCategoryLabel">
             查看全部新闻
           </v-btn>
         </v-card-text>
@@ -80,34 +80,39 @@ import CategoryBadge from '../components/CategoryBadge.vue'
 import DraftBadge from '../components/DraftBadge.vue'
 import PageHeading from '../components/PageHeading.vue'
 import PinnedBadge from '../components/PinnedBadge.vue'
-import { articleCardCtaLabel, newsArticles, newsCategories, newsEmptyState } from '../content/news'
+import {
+  articleCardCtaLabel,
+  newsEmptyState,
+  newsMetaArticles,
+  newsMetaCategories
+} from '../content/news-meta'
 
 const allCategoryLabel = '全部'
 const selectedCategory = ref(allCategoryLabel)
-const hasCategoryFilter = computed(() => newsCategories.length > 1)
-const categoryOptions = computed(() => [allCategoryLabel, ...newsCategories])
+const hasCategoryFilter = computed(() => newsMetaCategories.length > 1)
+const categoryOptions = computed(() => [allCategoryLabel, ...newsMetaCategories])
 
 function getCategoryCount(category: string) {
   if (category === allCategoryLabel) {
-    return newsArticles.length
+    return newsMetaArticles.length
   }
 
-  return newsArticles.filter((article) => article.category === category).length
+  return newsMetaArticles.filter((article) => article.category === category).length
 }
 
 const filteredArticles = computed(() => {
   if (selectedCategory.value === allCategoryLabel) {
-    return newsArticles
+    return newsMetaArticles
   }
 
-  return newsArticles.filter((article) => article.category === selectedCategory.value)
+  return newsMetaArticles.filter((article) => article.category === selectedCategory.value)
 })
 
 // 分类为空与站点无新闻是两种空状态:前者文案仅本页使用,后者与首页
-// 新闻区块共用 news.ts 的单一来源。
-const emptyTitle = computed(() => newsArticles.length ? '这个分类暂时没有文章' : newsEmptyState.title)
+// 新闻区块共用 news-meta.ts 的单一来源。
+const emptyTitle = computed(() => newsMetaArticles.length ? '这个分类暂时没有文章' : newsEmptyState.title)
 const emptyDescription = computed(() =>
-  newsArticles.length
+  newsMetaArticles.length
     ? '换一个分类看看，或者返回全部新闻浏览当前已发布的内容。'
     : newsEmptyState.description
 )
