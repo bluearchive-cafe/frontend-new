@@ -28,12 +28,12 @@ describe('AnnouncementBanner wiring', () => {
     expect(container.querySelector('#announcement-banner-title')?.textContent)
       .toBe('日服《蔚蓝档案》发行商将变更为 NEXON')
     expect(container.querySelector('.banner-summary')?.textContent)
-      .toBe('请在 2027 年 1 月 20 日维护前完成「账号迁移申请」。')
+      .toBe('2027 年 1 月 20 日维护前完成「账号继承申请」，之后改用 NEXON 会员账号登录。')
   })
 
   it('opens the migration page in a new tab with a safe rel', () => {
     const { container } = mountBanner()
-    const migration = findAction(container, '前往账号迁移申请')
+    const migration = findAction(container, '前往账号继承申请')
 
     expect(migration?.getAttribute('href')).toBe('https://ba-account-migration.yostar.co.jp/')
     expect(migration?.getAttribute('target')).toBe('_blank')
@@ -43,18 +43,18 @@ describe('AnnouncementBanner wiring', () => {
   it('links the site announcement and reports the action', async () => {
     const { container, events } = mountBanner()
 
-    findAction(container, '阅读站点公告')?.click()
+    findAction(container, '查看继承指南')?.click()
     await nextTick()
 
     expect(events).toContain('action:news')
-    expect(findAction(container, '阅读站点公告')?.getAttribute('href'))
+    expect(findAction(container, '查看继承指南')?.getAttribute('href'))
       .toBe('/news/publisher-transfer-2027')
   })
 
   it('reports the migration action without dismissing the banner', async () => {
     const { container, events } = mountBanner()
 
-    findAction(container, '前往账号迁移申请')?.click()
+    findAction(container, '前往账号继承申请')?.click()
     await nextTick()
 
     expect(events).toContain('action:migration')

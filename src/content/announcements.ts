@@ -35,37 +35,33 @@ export const activeAnnouncements: SiteAnnouncement[] = [
   {
     id: 'publisher-transfer-2027',
     revision: 2,
-    eyebrow: '官方公告：账号迁移',
+    eyebrow: '官方公告：发行商变更与账号继承',
     title: '日服《蔚蓝档案》发行商将变更为 NEXON',
-    bannerSummary: '请在 2027 年 1 月 20 日维护前完成「账号迁移申请」。',
-    lead: '2027 年 1 月起，日服《蔚蓝档案》（ブルーアーカイブ）的发行商将由 Yostar 变更为 NEXON。发行商变更维护已确定于 2027 年 1 月 20 日（周三）开始，若要继续使用当前游戏账号，请务必在维护开始前完成「账号迁移申请」。',
+    bannerSummary: '2027 年 1 月 20 日维护前完成「账号继承申请」，之后改用 NEXON 会员账号登录。',
+    lead: '日服《蔚蓝档案》的发行商将由 Yostar 变更为 NEXON（开发公司仍为 NEXON Games），变更维护于 2027 年 1 月 20 日（周三）开始。要继续使用当前账号，请在维护开始前办完「账号继承申请」（账号迁移），并提前注册好 NEXON 会员账号。',
     dates: [
       {
-        date: '2026-10-25',
-        detail: '官方发布发行商变更公告'
-      },
-      {
-        date: '2026-11',
-        detail: '账号迁移申请页面开放'
-      },
-      {
         date: '2027-01-17 04:00',
-        detail: '游戏内道具购买暂停'
+        detail: '游戏内道具购买暂停，至变更维护结束后恢复'
       },
       {
         date: '2027-01-20',
-        detail: '发行商变更维护开始（迁移申请与旧序列号使用截止）'
+        detail: '变更维护开始：账号继承申请、旧序列号、现 PC 版与 Yostar 充值中心截止'
+      },
+      {
+        date: '维护结束后',
+        detail: 'NEXON 开始运营并恢复游戏内购买；免费 100 连与周年★3自选券等特典陆续发放'
       }
     ],
     warning:
-      '未与 Yostar ID 绑定的游客账号无法迁移，请先在游戏内完成绑定。变更前发行的序列号只能在 2027 年 1 月 20 日维护开始前使用，变更后无法继续使用。申请时请用推荐浏览器直接打开页面：iOS / iPadOS 用 Safari，Android 用 Chrome，Windows / macOS 用 Chrome、Edge 或 Firefox，并尽量在 Wi-Fi 环境下办理；从 X 等应用内浏览器进入可能报错。',
-    note: '本站为非官方项目，内容整理自 NEXON 官方公告；具体安排与补偿以官方公告为准。',
+      '游客账号无法继承，请先在游戏内绑定 Yostar ID。继承共三步：用 Yostar ID 登录继承页并确认游戏数据后，还需跳转 NEXON 页面办完手续，仅登录 Yostar 页面不算完成。变更后 Yostar ID 停止登录《蔚蓝档案》，旧序列号失效；请用 Safari / Chrome / Edge / Firefox 最新版并在 Wi-Fi 下办理，避免从 X 等应用内浏览器进入。',
+    note: '本站为非官方项目，内容整理自 NEXON 官方公告与 Yostar 继承手续页；具体安排与补偿以官方公告为准。',
     primaryAction: {
-      label: '前往账号迁移申请',
+      label: '前往账号继承申请',
       href: 'https://ba-account-migration.yostar.co.jp/'
     },
     newsAction: {
-      label: '阅读站点公告',
+      label: '查看继承指南',
       to: '/news/publisher-transfer-2027'
     },
     sourceAction: {

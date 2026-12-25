@@ -4,7 +4,7 @@ author: Cafe Launcher 开发组
 publishedAt: 2026-08-22 22:30
 category: 维护动态
 summary: 关于 Cafe Launcher 1.0.0 版本正式发布的信息。
-pinned: true
+pinned: false
 ---
 
 经过数月的开发，Cafe Launcher 1.0.0 版本正式发布！

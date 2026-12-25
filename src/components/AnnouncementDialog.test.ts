@@ -24,10 +24,10 @@ describe('AnnouncementDialog wiring', () => {
     expect(container.querySelector('#announcement-dialog-title')?.textContent)
       .toBe('日服《蔚蓝档案》发行商将变更为 NEXON')
     expect(container.querySelector('.announcement-lead')?.textContent)
-      .toContain('2027 年 1 月起')
-    expect(container.querySelectorAll('.announcement-dates li')).toHaveLength(4)
+      .toContain('2027 年 1 月 20 日')
+    expect(container.querySelectorAll('.announcement-dates li')).toHaveLength(3)
     expect(container.querySelector('.announcement-warning')?.textContent)
-      .toContain('游客账号无法迁移')
+      .toContain('游客账号无法继承')
     expect(container.querySelector('.announcement-note')?.textContent)
       .toContain('非官方项目')
   })
@@ -35,7 +35,7 @@ describe('AnnouncementDialog wiring', () => {
   it('exposes the migration page and the official announcement', () => {
     const { container } = mountDialog()
 
-    const migration = findAction(container, '前往账号迁移申请')
+    const migration = findAction(container, '前往账号继承申请')
     expect(migration?.getAttribute('href')).toBe('https://ba-account-migration.yostar.co.jp/')
     expect(migration?.getAttribute('target')).toBe('_blank')
     expect(migration?.getAttribute('rel')).toBe('noopener noreferrer')
@@ -59,7 +59,7 @@ describe('AnnouncementDialog wiring', () => {
   it('acknowledges and reports the article action', async () => {
     const { container, events } = mountDialog()
 
-    findAction(container, '阅读站点公告')?.click()
+    findAction(container, '查看继承指南')?.click()
     await nextTick()
 
     expect(events).toContain('action:news')
