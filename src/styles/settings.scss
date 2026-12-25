@@ -20,7 +20,11 @@
 // - MD2 卡片圆角:8px(按 ADR 0001 的视觉决策)。
 // - VDialog 单独取 $border-radius-root(默认 4px)并直接作用于弹窗卡片,
 //   此处同步为 8px,避免页面再写局部 border-radius 补丁。
+// - MD2 动画:进入用减速曲线 250ms,退出用加速曲线 150ms,通用状态变化用标准曲线;
+//   Vuetify 默认 0.3s 同曲线进出与 0.5s move 偏慢,在此对齐 M2 时长档位。
 @use 'vuetify/settings' with (
+  $transition-duration-root: 200ms,
+  $transition-move-duration-root: 300ms,
   $body-font-family: ('Noto Sans', 'Noto Sans SC Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'HarmonyOS Sans SC', sans-serif),
   $shadow-key: (
     0: 0 0 0 rgba(0, 0, 0, 0),
@@ -60,5 +64,8 @@
   $alert-title-letter-spacing: map.get($typography, 'subtitle-2', 'letter-spacing'),
   $alert-title-line-height: map.get($typography, 'subtitle-2', 'line-height'),
   $card-border-radius: 8px,
-  $dialog-border-radius: 8px
+  $card-transition-duration: 200ms,
+  $dialog-border-radius: 8px,
+  $navigation-drawer-transition-duration: 250ms,
+  $navigation-drawer-transition-timing-function: cubic-bezier(0, 0, 0.2, 1)
 );

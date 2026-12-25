@@ -17,6 +17,7 @@ Vuetify 4 的全局默认样式与 M2 目标存在冲突，此前依赖 `global.
 3. 主题配色使用 M2 角色（`primary`、`primaryVariant`、`secondary`、`secondaryVariant`、`background`、`surface` 及对应 `on-*` 色），浅色与深色均满足 WCAG AA 4.5:1 对比度；主题模式仅跟随系统，不提供手动切换入口。
 4. 视觉参数通过 `settings.scss` 的 Sass 变量、`main.ts` 的 `defaults` 与 CSS 自定义 token 集中管理，避免用全局 `!important` 覆盖组件属性。阴影通过 `settings.scss` 的 `$shadow-key` 映射到 `--md2-elevation-*`（对应 Vuetify 4 原生 `.elevation-0`~`.elevation-5` 与 `elevated` 按钮），不再在 `global.css` 用 `.v-card` 一刀切阴影覆盖 `elevation` 属性；`VChip` 圆角只由 Sass 的 `$chip-border-radius: 4px` 控制，不再用 `rounded: 'sm'`（对应 2px）覆盖。
 5. 可点击跳转的卡片仅做阴影或边框反馈、不做位移浮起；下载页平台卡片与关于页静态卡片保持无 hover 效果。
+6. 动画遵循 M2 Motion 规范，不引入第三方动画库（Vuetify 内置 transition 与 CSS transition/keyframes 已足够覆盖，减少运行时体积与维护面）：标准曲线 `cubic-bezier(0.4, 0, 0.2, 1)` 用于起止点均在屏幕内的往返状态变化；减速曲线 `cubic-bezier(0, 0, 0.2, 1)` 用于元素进场；加速曲线 `cubic-bezier(0.4, 0, 1, 1)` 用于元素永久离场。时长 token 集中在 `global.css`（进场 `--md2-duration-enter: 250ms`、离场 `--md2-duration-exit: 150ms`、通用微交互 `--md2-duration-shorter: 200ms` / `--md2-duration-shortest: 150ms`），Vuetify 过渡组件与临时抽屉通过 `settings.scss` 和 `global.css` 同步使用同一曲线与时长；内页与卡片进场只做位移 12-24px 配合透明度渐显、不做缩放弹跳，错峰延迟控制在 40ms 步进、末批不超过 140ms（主页 Hero 品牌入场动画保留原有 `fade-slide-left` / `fade-slide-in-from-left`、375ms 时长与错峰参数）；`prefers-reduced-motion: reduce` 下关闭非必要动画与平滑滚动。
 
 ## 后果
 

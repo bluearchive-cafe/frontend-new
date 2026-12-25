@@ -3,7 +3,7 @@
     <v-container max-width="var(--container-reading)">
       <NotFoundState
         title="页面不存在"
-        description="这个地址可能已经移动、删除，或者暂时还没有发布。你可以回到首页重新开始，也可以查看最近的新闻公告。"
+        description="链接可能已失效或地址有误。你可以返回首页，或前往新闻页查看最新公告。"
         primary-label="返回首页"
         primary-to="/"
         primary-prepend-icon="$arrowLeft"

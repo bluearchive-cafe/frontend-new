@@ -3,7 +3,7 @@
     <v-container max-width="var(--container-page)">
       <PageHeading
         title="下载"
-        description="选择设备平台下载客户端。首次安装前，请阅读对应平台的安装文档。"
+        description="选择你的设备平台下载客户端。首次安装请先查看对应平台的安装文档。"
         max-width="760px"
       />
 
@@ -132,7 +132,7 @@
       <section class="docs-section" aria-labelledby="docs-title">
         <div class="docs-copy">
           <h2 id="docs-title">文档与引导</h2>
-          <span>安装、更新或使用遇到问题时，可以查看以下文档或提交反馈。</span>
+          <span>安装、更新或使用遇到问题，可先查阅文档或提交反馈。</span>
         </div>
 
         <!-- §1.3: 文档说明完整换行,不受固定行数限制。 -->
@@ -173,7 +173,7 @@
             id="download-dialog-variant-description"
             class="dialog-copy variant-description"
           >
-            {{ selectedVariant?.description || '下载前建议先查看安装文档，确认系统版本、权限设置和常见问题处理方式。' }}
+            {{ selectedVariant?.description || '下载前请查看安装文档，确认系统版本与权限要求。' }}
           </p>
 
           <div
@@ -205,7 +205,7 @@
             role="status"
             variant="outlined"
           >
-            如果下载没有开始，请重新点击继续下载，或先查看安装文档确认浏览器与系统权限设置。
+            如果下载未开始，请再次点击“继续下载”，或检查浏览器下载权限。
           </v-alert>
 
         </v-card-text>
@@ -320,20 +320,20 @@ function otherVariants(platform: PlatformLink) {
 }
 
 .platform-card {
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   background: var(--gradient-card);
 }
 
 .platform-card:nth-child(2) {
-  animation-delay: 80ms;
+  animation-delay: 40ms;
 }
 
 .platform-card:nth-child(3) {
-  animation-delay: 160ms;
+  animation-delay: 80ms;
 }
 
 .platform-card:nth-child(4) {
-  animation-delay: 240ms;
+  animation-delay: 120ms;
 }
 
 .platform-card-body {

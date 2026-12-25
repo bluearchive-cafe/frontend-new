@@ -3,7 +3,7 @@
     <v-container max-width="var(--container-page)">
       <PageHeading
         title="资源状态"
-        description="汉化资源会因官方版本更新而暂时失效，可以在此处检查各项资源的维护状态。"
+        description="游戏官方更新后，汉化资源可能短暂滞后。在这里查看各资源的同步进度。"
         max-width="760px"
       />
 
@@ -263,7 +263,7 @@ const overviewDescription = computed(() => {
   }
 
   if (clientStatus.state.value === 'loading') {
-    return '正在从状态接口读取各资源的官方版本与汉化版本。'
+    return '正在获取官方版本与汉化版本信息。'
   }
 
   const { outOfSync, pending, synced, total } = statusSummary.value
@@ -273,10 +273,10 @@ const overviewDescription = computed(() => {
   }
 
   if (outOfSync > 0) {
-    return '官方版本已更新，对应的汉化资源正在跟进。展开下方分组可以查看具体版本。'
+    return '官方已更新，汉化资源正在跟进。展开下方分组可查看具体版本号。'
   }
 
-  return `${pending} 项资源尚未返回版本信息，展开下方分组可以查看明细。`
+  return `${pending} 项资源暂未返回版本信息，展开下方分组可查看明细。`
 })
 
 const toolbarLoadingDelayMs = 400
@@ -346,7 +346,7 @@ function stopToolbarLoading() {
 .status-overview {
   border-radius: var(--radius-card);
   background: var(--gradient-card);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
 }
 
 .status-overview-body {
@@ -461,20 +461,20 @@ function stopToolbarLoading() {
   border-radius: var(--radius-card);
   background: var(--gradient-card);
   box-shadow: var(--md2-elevation-card);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   overflow: hidden;
 }
 
 .status-panel:nth-child(2) {
-  animation-delay: 60ms;
+  animation-delay: 40ms;
 }
 
 .status-panel:nth-child(3) {
-  animation-delay: 120ms;
+  animation-delay: 80ms;
 }
 
 .status-panel:nth-child(4) {
-  animation-delay: 180ms;
+  animation-delay: 120ms;
 }
 
 .status-panel summary {
@@ -610,7 +610,7 @@ function stopToolbarLoading() {
 
 .status-panel-expand {
   color: var(--color-text-subtle);
-  transition: transform var(--md2-duration-shortest) var(--md2-easing-standard);
+  transition: transform var(--md2-duration-shorter) var(--md2-easing-standard);
 }
 
 .status-panel[open] .status-panel-expand {

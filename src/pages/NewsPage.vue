@@ -3,7 +3,7 @@
     <v-container max-width="var(--container-page)">
       <PageHeading
         title="新闻"
-        description="汉化更新、使用说明与站点公告。"
+        description="汉化更新、使用指南与站点公告。"
       />
 
       <v-btn-toggle
@@ -156,21 +156,21 @@ const emptyDescription = computed(() =>
 }
 
 .article-card {
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   background: var(--gradient-card);
-  transition: border-color var(--md2-duration-shorter) var(--md2-easing-standard), box-shadow var(--md2-duration-shorter) var(--md2-easing-standard), transform var(--md2-duration-shorter) var(--md2-easing-standard);
+  transition: border-color var(--md2-duration-shortest) var(--md2-easing-standard), box-shadow var(--md2-duration-shorter) var(--md2-easing-standard);
 }
 
 .article-card:nth-child(2) {
-  animation-delay: 80ms;
+  animation-delay: 40ms;
 }
 
 .article-card:nth-child(3) {
-  animation-delay: 160ms;
+  animation-delay: 80ms;
 }
 
 .article-card:nth-child(4) {
-  animation-delay: 240ms;
+  animation-delay: 120ms;
 }
 
 .article-card-body {
@@ -192,7 +192,7 @@ const emptyDescription = computed(() =>
   font-size: var(--font-size-card-title);
   font-weight: var(--font-weight-subheading);
   line-height: 1.35;
-  transition: color var(--md2-duration-shortest) var(--md2-easing-standard);
+  transition: color var(--md2-duration-shorter) var(--md2-easing-standard);
 }
 
 .article-card p {
@@ -225,7 +225,7 @@ const emptyDescription = computed(() =>
 
 .empty-card {
   border: 1px solid var(--color-border);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   background: var(--gradient-card);
 }
 

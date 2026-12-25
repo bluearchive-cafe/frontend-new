@@ -21,7 +21,7 @@ withDefaults(
 <style scoped>
 .page-heading {
   margin-bottom: var(--page-heading-gap);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
 }
 
 .page-heading h1 {

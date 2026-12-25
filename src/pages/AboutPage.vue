@@ -5,7 +5,7 @@
         <div class="about-copy">
           <h1>关于本站</h1>
           <p>
-            {{ siteTitle }} 是游戏《ブルーアーカイブ》的民间汉化项目，旨在为各位玩家提供优质、准确的汉化服务。
+            {{ siteTitle }}（BlueArchive.Cafe）是由玩家维护的非官方汉化项目，为日服《蔚蓝档案》（ブルーアーカイブ）提供文本、语音与图像汉化。
           </p>
           <p>
             问题反馈：<a href="mailto:feedback@bluearchive.cafe">feedback@bluearchive.cafe</a>
@@ -55,7 +55,7 @@
       <section class="sponsor-section" aria-labelledby="sponsor-title">
         <div class="sponsor-heading">
           <h2 id="sponsor-title">支持我们</h2>
-          <p>你的支持将用于汉化内容、站点和工具的持续维护。</p>
+          <p>赞助将用于汉化、网站和工具的持续维护。</p>
         </div>
 
         <v-list class="content-list social-list sponsor-list" bg-color="transparent" lines="two">
@@ -65,7 +65,7 @@
             role="button"
             :tabindex="0"
             title="微信赞赏码"
-            subtitle="点击查看赞赏码，支持项目长期维护。"
+            subtitle="微信扫码赞赏，支持项目维护。"
             ref="sponsorTrigger"
             aria-haspopup="dialog"
             aria-controls="sponsor-dialog"
@@ -87,7 +87,7 @@
             target="_blank"
             rel="noopener noreferrer"
             title="爱发电"
-            subtitle="通过爱发电进行赞助，支持项目长期维护。"
+            subtitle="通过爱发电赞助，支持项目维护。"
           >
             <template #prepend>
               <v-avatar class="social-icon sponsor-icon--afdian" rounded="lg">
@@ -159,7 +159,7 @@ function restoreSponsorFocus() {
 .about-copy h1 {
   max-width: 520px;
   margin: 0;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   color: var(--color-text);
   font-size: var(--font-size-section-title);
   font-weight: var(--font-weight-heading);
@@ -169,7 +169,7 @@ function restoreSponsorFocus() {
 .about-copy p {
   max-width: 560px;
   margin: var(--space-5) 0 0;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   color: var(--color-text-muted);
   font-size: var(--md2-type-body1);
   line-height: 1.85;
@@ -184,27 +184,27 @@ function restoreSponsorFocus() {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
   gap: var(--space-4);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
 }
 
 .about-copy p:nth-of-type(1) {
-  animation-delay: 80ms;
+  animation-delay: 40ms;
 }
 
 .about-copy p:nth-of-type(2) {
-  animation-delay: 160ms;
-}
-
-.about-row:nth-child(1) {
   animation-delay: 80ms;
 }
 
+.about-row:nth-child(1) {
+  animation-delay: 40ms;
+}
+
 .about-row:nth-child(2) {
-  animation-delay: 160ms;
+  animation-delay: 80ms;
 }
 
 .about-row:nth-child(3) {
-  animation-delay: 240ms;
+  animation-delay: 120ms;
 }
 
 .about-copy a {
@@ -239,7 +239,7 @@ function restoreSponsorFocus() {
 
 .social-heading h2 {
   margin: 0;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) 260ms both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) 80ms both;
   color: var(--color-text);
   font-size: var(--font-size-card-title);
   font-weight: var(--font-weight-heading);
@@ -247,7 +247,7 @@ function restoreSponsorFocus() {
 
 .social-list {
   border-radius: var(--radius-card);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) 320ms both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) 100ms both;
   background: var(--color-card-soft) !important;
 }
 
@@ -272,7 +272,7 @@ function restoreSponsorFocus() {
 
 .sponsor-heading h2 {
   margin: 0;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) 380ms both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) 120ms both;
   color: var(--color-text);
   font-size: var(--font-size-card-title);
   font-weight: var(--font-weight-heading);
@@ -281,13 +281,13 @@ function restoreSponsorFocus() {
 .sponsor-heading p {
   max-width: 560px;
   margin: var(--control-gap) 0 0;
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) 440ms both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) 140ms both;
   color: var(--color-text-muted);
   line-height: 1.75;
 }
 
 .sponsor-list {
-  animation-delay: 440ms;
+  animation-delay: 140ms;
 }
 
 .sponsor-icon--wechat {

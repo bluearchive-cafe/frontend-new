@@ -101,11 +101,11 @@ export interface StatusResourceGroup {
 const statusResourceGroupMeta: Record<StatusResourceGroupKey, Omit<StatusResourceGroup, 'key'>> = {
   client: {
     title: '客户端安装包',
-    description: '按设备平台分发的客户端安装包与应用包。'
+    description: '各平台的汉化客户端与启动器安装包。'
   },
   game: {
     title: '游戏资源包',
-    description: '随官方版本更新、由汉化组同步的游戏内资源。'
+    description: '随官方版本同步更新的游戏内汉化资源。'
   }
 }
 
@@ -131,56 +131,56 @@ const statusResourcePanelMeta: Record<StatusResourceKey, Omit<StatusResourcePane
   android: {
     group: 'client',
     title: 'Android 安装包',
-    description: 'Android 专用客户端安装包',
+    description: 'Android 手机、平板与模拟器客户端',
     icon: clientPlatformPresentation.android.icon,
     colorTokens: clientPlatformPresentation.android.colorTokens
   },
   ios: {
     group: 'client',
     title: 'iOS 应用包',
-    description: 'iOS 专用客户端应用包',
+    description: 'iPhone 与 iPad 客户端应用包',
     icon: clientPlatformPresentation.ios.icon,
     colorTokens: clientPlatformPresentation.ios.colorTokens
   },
   windows: {
     group: 'client',
     title: 'Windows 资源包',
-    description: 'Windows 专用启动器资源包',
+    description: 'Windows 启动器与客户端资源包',
     icon: clientPlatformPresentation.windows.icon,
     colorTokens: clientPlatformPresentation.windows.colorTokens
   },
   macos: {
     group: 'client',
     title: 'macOS 资源包',
-    description: 'macOS 专用客户端资源包',
+    description: 'macOS 客户端与 PlayCover 资源包',
     icon: clientPlatformPresentation.macos.icon,
     colorTokens: clientPlatformPresentation.macos.colorTokens
   },
   notice: {
     group: 'game',
     title: '公告包',
-    description: '游戏内公告资源同步状态',
+    description: '游戏内公告的汉化文本与版本',
     icon: '$calendarClockOutline',
     tone: 'notice'
   },
   text: {
     group: 'game',
     title: '文本包',
-    description: '游戏内文本资源同步状态',
+    description: '剧情、界面与系统文本汉化',
     icon: '$textBoxOutline',
     tone: 'text'
   },
   voice: {
     group: 'game',
     title: '语音包',
-    description: '游戏内主线语音资源同步状态',
+    description: '主线剧情中文配音资源',
     icon: '$volumeHigh',
     tone: 'voice'
   },
   media: {
     group: 'game',
     title: '图像包',
-    description: '游戏内图像视频资源同步状态',
+    description: '剧情画面、界面图标与视频汉化',
     icon: '$imageOutline',
     tone: 'media'
   }

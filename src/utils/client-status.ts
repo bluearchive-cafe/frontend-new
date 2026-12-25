@@ -37,7 +37,7 @@ export function clientStatusNotice(
     return {
       color: 'warning',
       icon: '$alertCircleOutline',
-      message: '暂时无法确认该客户端状态。你仍可继续下载，安装前请留意版本兼容性。',
+      message: '暂时无法确认该客户端状态。仍可继续下载，安装前请留意版本兼容性。',
       role: 'alert'
     }
   }
@@ -46,7 +46,7 @@ export function clientStatusNotice(
     return {
       color: 'warning',
       icon: '$alertCircleOutline',
-      message: '暂时未取得该客户端状态。你仍可继续下载，安装前请留意版本兼容性。',
+      message: '暂时未取得该客户端状态。仍可继续下载，安装前请留意版本兼容性。',
       role: 'alert'
     }
   }
@@ -55,7 +55,7 @@ export function clientStatusNotice(
     return {
       color: 'warning',
       icon: '$alertCircleOutline',
-      message: '本地化客户端可能尚未同步到最新官方版本。你仍可继续下载。',
+      message: '本地化客户端可能尚未同步至最新官方版本，仍可继续下载。',
       role: 'alert'
     }
   }

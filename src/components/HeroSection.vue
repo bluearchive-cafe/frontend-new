@@ -18,7 +18,7 @@
           <span class="hero-line">{{ siteTagline.subject }}</span>
         </h1>
         <p>
-          整理公告、教程和资源入口，让玩家更快找到需要的汉化内容与使用指引。
+          提供日服《蔚蓝档案》文本、语音与图像汉化，附安装教程、客户端下载和版本状态查询。
         </p>
 
         <div class="hero-actions">

@@ -59,10 +59,14 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-hover);
 }
 
-.scroll-hint-enter-active,
+.scroll-hint-enter-active {
+  transition: opacity var(--md2-duration-enter) var(--md2-easing-deceleration),
+    translate var(--md2-duration-enter) var(--md2-easing-deceleration);
+}
+
 .scroll-hint-leave-active {
-  transition: opacity var(--md2-duration-standard) var(--md2-easing-standard),
-    translate var(--md2-duration-standard) var(--md2-easing-standard);
+  transition: opacity var(--md2-duration-exit) var(--md2-easing-acceleration),
+    translate var(--md2-duration-exit) var(--md2-easing-acceleration);
 }
 
 .scroll-hint-enter-from,

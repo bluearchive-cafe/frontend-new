@@ -67,7 +67,7 @@ import { homeTasks } from '../content/home-guides'
 
 .task-card {
   background: var(--gradient-card-strong);
-  transition: border-color var(--md2-duration-shorter) var(--md2-easing-standard), box-shadow var(--md2-duration-shorter) var(--md2-easing-standard), transform var(--md2-duration-shorter) var(--md2-easing-standard);
+  transition: border-color var(--md2-duration-shortest) var(--md2-easing-standard), box-shadow var(--md2-duration-shorter) var(--md2-easing-standard);
 }
 
 .task-card-body {

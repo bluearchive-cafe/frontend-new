@@ -21,7 +21,7 @@ export interface HomeHelpLink {
 export const homeTasks: HomeTaskLink[] = [
   {
     title: '下载客户端',
-    description: '选择设备平台，下载客户端并查看对应的安装说明。',
+    description: '按设备平台下载客户端或启动器，并查看安装说明。',
     action: '前往下载',
     href: '/download',
     icon: '$download',
@@ -42,7 +42,7 @@ export const homeTasks: HomeTaskLink[] = [
   },
   {
     title: '管理游戏',
-    description: '使用 Cafe Launcher 安装、更新、修复和启动游戏。',
+    description: '使用 Cafe Launcher 一键安装、更新、修复和启动游戏。',
     action: '查看启动器文档',
     href: `${baseDocUrl}cafe-launcher/`,
     icon: '$microsoftWindows',
@@ -54,19 +54,19 @@ export const homeTasks: HomeTaskLink[] = [
 export const homeHelpLinks: HomeHelpLink[] = [
   {
     title: '汉化客户端常见问题',
-    description: '排查游戏卡住、贴图异常或客户端更新提示。',
+    description: '解决卡加载、贴图异常或客户端版本提示。',
     href: `${baseDocUrl}guide/qa/`,
     icon: '$helpCircleOutline'
   },
   {
     title: 'Cafe Launcher 常见问题',
-    description: '排查启动器下载、校验或更新失败。',
+    description: '解决下载、文件校验或更新失败。',
     href: `${baseDocUrl}cafe-launcher/faq`,
     icon: '$microsoftWindows'
   },
   {
     title: '反馈指南',
-    description: '提交启动器反馈前，准备版本、复现步骤和日志。',
+    description: '反馈问题时，附上版本号、复现步骤和日志文件。',
     href: `${baseDocUrl}cafe-launcher/feedback`,
     icon: '$messageAlertOutline'
   }

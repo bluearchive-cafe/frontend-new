@@ -56,7 +56,7 @@ export const staticRoutes = [
     path: '/news',
     alias: ['/news/'],
     title: `新闻 - ${siteTitle}`,
-    description: '查看 BlueArchive.Cafe 的汉化更新、使用说明、站点公告与重要资讯。',
+    description: '查看蔚蓝咖啡厅的汉化更新、使用教程与站点公告。',
     changefreq: 'weekly',
     priority: '0.8'
   },
@@ -66,7 +66,7 @@ export const staticRoutes = [
     path: '/download',
     alias: [],
     title: `下载 - ${siteTitle}`,
-    description: '获取 BlueArchive.Cafe Android、iOS、Windows、macOS 与 Linux 客户端下载入口，并查看安装文档。',
+    description: '下载 BlueArchive.Cafe Android、iOS、Windows、macOS 与 Linux 客户端和启动器，附安装说明。',
     changefreq: 'weekly',
     priority: '0.9'
   },
@@ -76,7 +76,7 @@ export const staticRoutes = [
     path: '/status',
     alias: [],
     title: `状态 - ${siteTitle}`,
-    description: '查看 BlueArchive.Cafe 汉化资源、客户端与资源包的同步状态。',
+    description: '检查汉化客户端与游戏资源包是否已同步至最新官方版本。',
     changefreq: 'daily',
     priority: '0.7'
   },
@@ -86,7 +86,7 @@ export const staticRoutes = [
     path: '/about',
     alias: [],
     title: `关于 - ${siteTitle}`,
-    description: '了解 BlueArchive.Cafe 蔚蓝咖啡厅项目、维护团队、社交媒体与友情链接。',
+    description: '了解蔚蓝咖啡厅非官方汉化项目、社区渠道与赞助方式。',
     changefreq: 'monthly',
     priority: '0.6'
   }

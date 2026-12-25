@@ -32,7 +32,7 @@ describe('DownloadPage download dialog wiring', () => {
     expect(container.querySelector('#download-dialog-title')?.textContent)
       .toContain('Android 平台：手动安装')
     expect(container.querySelector('#download-dialog-variant-description')?.textContent?.trim())
-      .toBe('需要卸载官方原版客户端才能进行安装，建议参考文档提前备份游戏资源。')
+      .toBe('直接安装汉化 APK，需先卸载官方原版客户端。')
     expect(container.querySelector('.variant-notice')?.textContent)
       .toContain('卸载官方原版客户端')
   })

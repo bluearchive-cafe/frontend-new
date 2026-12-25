@@ -30,7 +30,7 @@
       <NotFoundState
         v-else
         title="新闻不存在"
-        description="这篇新闻可能已移动、删除，或者暂时还没有发布。你可以返回新闻列表查找最新公告，也可以回到首页重新开始。"
+        description="文章可能已移动或删除。你可以返回新闻列表查看最新公告。"
         primary-label="返回新闻列表"
         primary-to="/news"
         primary-prepend-icon="$arrowLeft"
@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
 }
 
 .back-link {
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) both;
   margin-bottom: var(--space-6);
 }
 
@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: clamp(var(--space-7), 5vw, 50px);
-  animation: fade-slide-up var(--md2-duration-complex) var(--md2-easing-deceleration) 80ms both;
+  animation: fade-slide-up var(--md2-duration-enter) var(--md2-easing-deceleration) 40ms both;
   background: var(--color-card);
 }
 

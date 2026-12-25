@@ -46,7 +46,7 @@
 
         <div class="showcase-copy">
           <h2 id="localization-title">汉化特色</h2>
-          <p>为日服《蔚蓝档案》提供文本、主线中文配音和图像视频汉化，可按需开启。</p>
+          <p>为日服《蔚蓝档案》提供文本、主线中文配音和图像视频汉化，可按需组合开启。</p>
 
           <dl class="resource-list">
             <div>

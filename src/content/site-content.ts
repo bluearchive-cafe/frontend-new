@@ -32,12 +32,12 @@ export const aboutItems: SiteContentItem[] = [
   {
     icon: '$fileDocumentEditOutline',
     title: '内容维护',
-    description: '站点会整理汉化说明、安装文档、资源状态和公告信息，帮助玩家更快确认当前可用内容。'
+    description: '整理安装文档、资源状态与公告，方便随时确认汉化可用情况。'
   },
   {
     icon: '$messageAlertOutline',
     title: '反馈渠道',
-    description: '如发现客户端、页面、内容或其他问题，可以通过邮件、QQ 群组提交反馈。'
+    description: '遇到客户端、翻译或网站问题，可通过邮件或 QQ 群反馈。'
   }
 ]
 
@@ -47,21 +47,21 @@ export const socialLinks: SocialLink[] = [
     href: 'https://space.bilibili.com/3706947316484682',
     icon: '$videoOutline',
     tone: 'bilibili',
-    description: '发布站点更新、公告同步和阶段性内容预览。'
+    description: '获取更新动态、公告同步与汉化预览。'
   },
   {
     label: 'QQ 群组',
     href: 'https://qm.qq.com/q/YPU4KjGVmA',
     icon: '$accountGroupOutline',
     tone: 'qq',
-    description: '加入社区交流，反馈页面问题、内容错误或使用建议。'
+    description: '交流使用心得，反馈翻译错误或提交建议。'
   },
   {
     label: 'GitHub',
     href: 'https://github.com/bluearchive-cafe',
     icon: '$github',
     tone: 'github',
-    description: '查看源码、跟踪开发进度，或通过 issue 参与改进。'
+    description: '查看源码与开发进度，通过 Issue 提交问题或参与贡献。'
   }
 ]
 

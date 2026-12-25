@@ -11,7 +11,7 @@ describe('renderRouteHtml', () => {
     const output = renderRouteHtml(source, newsRoute)
 
     expect(output).toContain('<title>新闻 - 蔚蓝咖啡厅</title>')
-    expect(output).toContain('content="查看 BlueArchive.Cafe 的汉化更新、使用说明、站点公告与重要资讯。"')
+    expect(output).toContain('content="查看蔚蓝咖啡厅的汉化更新、使用教程与站点公告。"')
     expect(output).toContain('href="https://bluearchive.cafe/news"')
   })
 
