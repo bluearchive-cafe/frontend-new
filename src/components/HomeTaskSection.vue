@@ -92,9 +92,8 @@ import { homeTasks } from '../content/home-guides'
 }
 
 .task-icon {
-  border: var(--border-decorative) solid var(--color-primary-border);
   background: var(--color-primary-soft);
-  color: var(--color-secondary);
+  color: var(--color-primary);
 }
 
 .task-detail {
@@ -125,7 +124,7 @@ import { homeTasks } from '../content/home-guides'
   }
 
   .task-card:hover h3 {
-    color: var(--color-secondary);
+    color: var(--color-primary);
   }
 }
 

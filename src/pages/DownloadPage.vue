@@ -359,9 +359,8 @@ function otherVariants(platform: PlatformLink) {
 
 .platform-icon,
 .doc-icon {
-  border: var(--border-decorative) solid var(--color-primary-border);
   background: var(--color-primary-soft);
-  color: var(--color-secondary);
+  color: var(--color-primary);
 }
 
 .platform-description {

@@ -10,7 +10,6 @@ export interface SocialLink {
   label: string
   href: string
   icon: string
-  tone: string
   description: string
 }
 
@@ -46,21 +45,18 @@ export const socialLinks: SocialLink[] = [
     label: '哔哩哔哩',
     href: 'https://space.bilibili.com/3706947316484682',
     icon: '$videoOutline',
-    tone: 'bilibili',
     description: '获取更新动态、公告同步与汉化预览。'
   },
   {
     label: 'QQ 群组',
     href: 'https://qm.qq.com/q/YPU4KjGVmA',
     icon: '$accountGroupOutline',
-    tone: 'qq',
     description: '交流使用心得，反馈翻译错误或提交建议。'
   },
   {
     label: 'GitHub',
     href: 'https://github.com/bluearchive-cafe',
     icon: '$github',
-    tone: 'github',
     description: '查看源码与开发进度，通过 Issue 提交问题或参与贡献。'
   }
 ]

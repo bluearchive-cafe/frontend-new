@@ -253,7 +253,7 @@ const emptyDescription = computed(() =>
   }
 
   .article-card:hover h2 {
-    color: var(--color-secondary);
+    color: var(--color-primary);
   }
 }
 

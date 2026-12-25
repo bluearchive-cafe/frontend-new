@@ -546,34 +546,19 @@ function stopToolbarLoading() {
 }
 
 .status-symbol {
-  border: var(--border-decorative) solid var(--color-primary-border);
   border-radius: var(--radius-card);
   background: var(--color-primary-soft);
-  color: var(--color-secondary);
+  color: var(--color-primary);
 }
 
 .status-symbol--notice {
-  border-color: var(--color-warning-border);
   background: var(--color-warning-soft);
   color: var(--color-warning);
 }
 
 .status-symbol--text {
-  border-color: var(--color-info-border);
   background: var(--color-info-soft);
   color: var(--color-info);
-}
-
-.status-symbol--voice {
-  border-color: var(--color-accent-border);
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-}
-
-.status-symbol--media {
-  border-color: var(--color-success-border);
-  background: var(--color-success-soft);
-  color: var(--color-success);
 }
 
 .status-chip {
@@ -664,22 +649,6 @@ function stopToolbarLoading() {
   color: var(--color-text);
   font-weight: var(--font-weight-subheading);
   white-space: nowrap;
-}
-
-/* 来源圆点区分两行:官方保持中性,汉化跟随品牌主色。 */
-.status-table .label::before {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: var(--compact-gap);
-  border-radius: 999px;
-  background: var(--color-text-subtle);
-  content: "";
-  vertical-align: middle;
-}
-
-.status-table .localized .label::before {
-  background: var(--color-primary);
 }
 
 .status-table .value--time {
@@ -773,10 +742,6 @@ function stopToolbarLoading() {
     width: auto;
     background: var(--color-neutral-softer);
     white-space: normal;
-  }
-
-  .status-table .label::before {
-    margin-right: 0;
   }
 
   .status-table .label::after {

@@ -40,7 +40,7 @@
             :subtitle="link.description"
           >
             <template #prepend>
-              <v-avatar :class="['social-icon', `social-icon--${link.tone}`]" rounded="lg">
+              <v-avatar class="social-icon" rounded="lg">
                 <v-icon :icon="link.icon" size="24" aria-hidden="true" />
               </v-avatar>
             </template>
@@ -72,7 +72,7 @@
             @click="isSponsorQrOpen = true"
           >
             <template #prepend>
-              <v-avatar class="social-icon sponsor-icon--wechat" rounded="lg">
+              <v-avatar class="social-icon" rounded="lg">
                 <v-icon icon="$imageOutline" size="24" aria-hidden="true" />
               </v-avatar>
             </template>
@@ -90,7 +90,7 @@
             subtitle="通过爱发电赞助，支持项目维护。"
           >
             <template #prepend>
-              <v-avatar class="social-icon sponsor-icon--afdian" rounded="lg">
+              <v-avatar class="social-icon" rounded="lg">
                 <v-icon icon="$linkVariant" size="24" aria-hidden="true" />
               </v-avatar>
             </template>
@@ -290,18 +290,6 @@ function restoreSponsorFocus() {
   animation-delay: 140ms;
 }
 
-.sponsor-icon--wechat {
-  border-color: var(--color-success-border);
-  background: var(--color-success-soft);
-  color: var(--color-success);
-}
-
-.sponsor-icon--afdian {
-  border-color: var(--color-accent-border);
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-}
-
 .sponsor-dialog {
   background-color: var(--md2-surface);
 }
@@ -341,27 +329,8 @@ function restoreSponsorFocus() {
 }
 
 .social-icon {
-  border: var(--border-decorative) solid var(--color-primary-border);
   background: var(--color-primary-soft);
-  color: var(--color-secondary);
-}
-
-.social-icon--bilibili {
-  border-color: var(--color-primary-border-strong);
-  background: var(--color-primary-soft);
-  color: var(--color-info);
-}
-
-.social-icon--qq {
-  border-color: var(--color-primary-border);
-  background: var(--color-primary-soft);
-  color: var(--color-secondary);
-}
-
-.social-icon--github {
-  border-color: var(--color-neutral-border);
-  background: var(--color-neutral-soft);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 @media (max-width: 840px) {
