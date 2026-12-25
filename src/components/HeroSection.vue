@@ -87,7 +87,7 @@ const currentHeroImage = ref(getRandomHeroImage())
   right: -2vw;
   width: 76vw;
   height: 100%;
-  animation: fade-slide-left var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-left var(--md2-duration-complex, 375ms) var(--md2-easing-deceleration) both;
   object-fit: cover;
   object-position: center 26%;
   filter: saturate(1.06);
@@ -114,7 +114,7 @@ const currentHeroImage = ref(getRandomHeroImage())
 }
 
 .hero-copy > * {
-  animation: fade-slide-in-from-left var(--md2-duration-complex) var(--md2-easing-deceleration) both;
+  animation: fade-slide-in-from-left var(--md2-duration-complex, 375ms) var(--md2-easing-deceleration) both;
 }
 
 .hero-copy > :nth-child(2) {

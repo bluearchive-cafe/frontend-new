@@ -69,4 +69,30 @@ describe('CSS token contract', () => {
       expect(definedTokens.has(token), `${token} missing from global.css`).toBe(true)
     }
   })
+
+  it('defines every global token referenced without fallback in component styles', () => {
+    // var(--token) 无兜底且未定义时整条 animation/transition 声明会静默失效。
+    const referencedTokens = new Map<string, string>()
+
+    for (const file of listSourceFiles(path.join(projectRoot, 'src')).filter((name) => name.endsWith('.vue'))) {
+      const source = readFileSync(file, 'utf-8')
+      for (const styleBlock of source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+        for (const match of styleBlock[1].matchAll(/var\(\s*(--[\w-]+)\s*\)/g)) {
+          // --v-* 由 Vuetify 运行时注入,不在 global.css 声明。
+          if (!match[1].startsWith('--v-')) referencedTokens.set(match[1], file)
+        }
+      }
+    }
+
+    expect(referencedTokens.size).toBeGreaterThan(0)
+
+    for (const [token, file] of referencedTokens) {
+      // 组件内局部定义(含模板 :style 绑定的自定义属性)不在此校验 global.css。
+      const source = readFileSync(file, 'utf-8')
+      const escapedToken = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const locallyDefined = new RegExp(`${escapedToken}['"]?\\s*:`).test(source)
+
+      expect(locallyDefined || definedTokens.has(token), `${token} in ${file} has no definition or fallback`).toBe(true)
+    }
+  })
 })

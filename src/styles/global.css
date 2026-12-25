@@ -99,10 +99,13 @@
   --md2-duration-shorter: 200ms;
   --md2-duration-enter: 250ms;
   --md2-duration-standard: 300ms;
+  /* 仅供主页 Hero 品牌入场动画使用(ADR 0001 第 6 条保留 375ms 原始参数)。 */
+  --md2-duration-complex: 375ms;
   --container-page: 1120px;
   --container-reading: 860px;
   --shadow-hover: var(--md2-elevation-menu);
   --space-1: 4px;
+  --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
